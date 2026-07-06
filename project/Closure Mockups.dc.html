@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080E;font-family:'Satoshi',system-ui,sans-serif}
+.dv-turn{padding:44px 48px 36px;border-bottom:1px solid rgba(237,235,255,.06);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.dv-tid{font:600 10px 'JetBrains Mono',monospace;padding:3px 7px;background:#EDEBFF;color:#0E0F1A;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 14px/1.2 'Satoshi',sans-serif;color:#EDEBFF}
+.dv-tsub{font:400 12px/1.5 'Satoshi',sans-serif;color:#8B8AA3;margin:0 0 24px;max-width:760px}
+.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px 'JetBrains Mono',monospace;padding:3px 7px;background:rgba(237,235,255,.12);color:#EDEBFF;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.3 'Satoshi',sans-serif;color:rgba(237,235,255,.55)}
+.dv-card{max-width:100%;background:#0E0F1A;border:1px solid rgba(237,235,255,.1);border-radius:10px;box-shadow:0 2px 16px rgba(0,0,0,.5);overflow:hidden}
+.dv-opt:target .dv-oid{background:#7C5CFF;color:#fff}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes ringClose{0%{stroke-dasharray:617 900}100%{stroke-dasharray:780 900}}
+@keyframes goldIn{0%{opacity:0}40%{opacity:1}70%{opacity:.55}100%{opacity:.95}}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.7)}62%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:scale(1)}}
+@keyframes riseIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){
+  .cer-anim{animation:none !important}
+  .cer-close{stroke-dasharray:780 900 !important}
+  .cer-gold{opacity:.95 !important}
+  .cer-stamp{opacity:1 !important;transform:none !important}
+  .cer-rise{opacity:1 !important;transform:none !important}
+}
+</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C5CFF"></stop>
+      <stop offset="100%" stop-color="#FF9E45"></stop>
+    </linearGradient>
+    <linearGradient id="gWarmL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6A4BEE"></stop>
+      <stop offset="100%" stop-color="#F08A2E"></stop>
+    </linearGradient>
+    <radialGradient id="gSeal" cx="35%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#F6D98A"></stop>
+      <stop offset="55%" stop-color="#E8B84B"></stop>
+      <stop offset="100%" stop-color="#B7872C"></stop>
+    </radialGradient>
+    <linearGradient id="gEmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C5CFF"></stop>
+      <stop offset="100%" stop-color="#FF9E45"></stop>
+    </linearGradient>
+  </defs>
+</svg>
+
+<section class="dv-turn" id="t0" style="padding-bottom:28px">
+  <div class="dv-thd"><a class="dv-tid" href="#t0">Closure</a><span class="dv-tname">"Seal the loop" — full deliverable set</span></div>
+  <p class="dv-tsub">Working assumptions: dark is the canonical mode (desk is dark for that reason); the open-ring gap is fixed at 12% and always sits at 12 o'clock; warmth decays over 14 days from the violet→ember gradient to flat slate; gold appears only on sealed loops and the certificate. Type: Bricolage Grotesque / Satoshi / JetBrains Mono. Order below: foundations (<a class="dv-oid" href="#1a">1a</a>–<a class="dv-oid" href="#1b">1b</a>), the eleven screens (<a class="dv-oid" href="#1c">1c</a>–<a class="dv-oid" href="#1m">1m</a>), light variants (<a class="dv-oid" href="#1n">1n</a>–<a class="dv-oid" href="#1p">1p</a>), mobile (<a class="dv-oid" href="#1q">1q</a>–<a class="dv-oid" href="#1r">1r</a>). The certificate recipient name is a tweakable prop.</p>
+</section>
+
+<section class="dv-turn" id="g1">
+  <div class="dv-thd"><a class="dv-tid" href="#g1">A</a><span class="dv-tname">Foundations — signature asset &amp; component sheet</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>The loop ring &amp; seal — scalable asset, all states, app icon</div>
+      <div class="dv-card" data-screen-label="1a Ring asset" style="width:1180px;padding:40px 44px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:18px">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="filter:drop-shadow(0 0 14px rgba(124,92,255,0.35))">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="8" stroke-linecap="round" stroke-dasharray="287.5 39.2" transform="rotate(-68 60 60)"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#gWarm)" stroke-width="8" stroke-linecap="round" stroke-dasharray="164.3 400" transform="rotate(-68 60 60)"></circle>
+            </svg>
+            <div style="text-align:center"><div style="font-family:'Satoshi';font-weight:700;font-size:14px;color:#EDEBFF">Open · active</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:4px">gradient stroke + glow</div></div>
+          </div>
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:18px">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(237,235,255,0.07)" stroke-width="8" stroke-linecap="round" stroke-dasharray="287.5 39.2" transform="rotate(-68 60 60)"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#8B8AA3" stroke-opacity="0.7" stroke-width="8" stroke-linecap="round" stroke-dasharray="123.2 400" transform="rotate(-68 60 60)"></circle>
+            </svg>
+            <div style="text-align:center"><div style="font-family:'Satoshi';font-weight:700;font-size:14px;color:#EDEBFF">Open · cooling</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:4px">desaturates over 14d · no glow</div></div>
+          </div>
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:18px">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#E8B84B" stroke-width="8"></circle>
+              <circle cx="60" cy="60" r="24" fill="url(#gSeal)"></circle>
+              <circle cx="60" cy="60" r="15" fill="none" stroke="rgba(14,15,26,0.35)" stroke-width="3" stroke-linecap="round" stroke-dasharray="83 11.3" transform="rotate(-68 60 60)"></circle>
+            </svg>
+            <div style="text-align:center"><div style="font-family:'Satoshi';font-weight:700;font-size:14px;color:#E8B84B">Sealed</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:4px">full circle + gold seal</div></div>
+          </div>
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:18px">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#8B8AA3" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 10" transform="rotate(-68 60 60)"></circle>
+            </svg>
+            <div style="text-align:center"><div style="font-family:'Satoshi';font-weight:700;font-size:14px;color:#8B8AA3">Abandoned</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:4px">dashed · broken at gap</div></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:28px;margin-top:28px;align-items:stretch">
+          <div style="flex:1;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:28px;display:flex;align-items:center;justify-content:space-around">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+              <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="25.3 99" transform="rotate(-68 10 10)"></circle></svg>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">20 inline</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+              <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarm)" stroke-width="4" stroke-linecap="round" stroke-dasharray="63.2 200" transform="rotate(-68 24 24)"></circle></svg>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">48 list</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+              <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="8" stroke-linecap="round" stroke-dasharray="287.5 39.2" transform="rotate(-68 60 60)"></circle><circle cx="60" cy="60" r="52" fill="none" stroke="url(#gWarm)" stroke-width="8" stroke-linecap="round" stroke-dasharray="164.3 400" transform="rotate(-68 60 60)"></circle></svg>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">120 header</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+              <svg width="200" height="200" viewBox="0 0 280 280"><circle cx="140" cy="140" r="124" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="14" stroke-linecap="round" stroke-dasharray="685.6 93.5" transform="rotate(-68 140 140)"></circle><circle cx="140" cy="140" r="124" fill="none" stroke="url(#gWarm)" stroke-width="14" stroke-linecap="round" stroke-dasharray="617 900" transform="rotate(-68 140 140)"></circle></svg>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">280 celebration</span>
+            </div>
+          </div>
+          <div style="width:340px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+            <div style="display:flex;gap:22px;align-items:center">
+              <div style="width:96px;height:96px;border-radius:22px;background:#0E0F1A;border:1px solid rgba(237,235,255,0.12);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.5)">
+                <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="url(#gWarm)" stroke-width="6" stroke-linecap="round" stroke-dasharray="132.7 18.1" transform="rotate(-68 30 30)"></circle></svg>
+              </div>
+              <svg width="96" height="96" viewBox="0 0 96 96" style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.45))">
+                <circle cx="48" cy="48" r="42" fill="url(#gSeal)"></circle>
+                <circle cx="48" cy="48" r="34" fill="none" stroke="rgba(122,86,20,0.55)" stroke-width="2"></circle>
+                <circle cx="48" cy="48" r="30" fill="none" stroke="rgba(255,240,200,0.5)" stroke-width="1.5"></circle>
+                <circle cx="48" cy="48" r="16" fill="none" stroke="rgba(74,50,8,0.7)" stroke-width="5" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 48 48)"></circle>
+              </svg>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">app icon · seal stamp (embossed ring)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Component sheet — section 5, all states</div>
+      <div class="dv-card" data-screen-label="1b Components" style="width:1180px;padding:40px 44px;display:flex;flex-direction:column;gap:32px">
+
+        <div style="display:flex;gap:28px">
+          <div style="flex:1.2;display:flex;flex-direction:column;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em">PATH CARD — WARM / COOLING / SEALED</div>
+            <div style="display:flex;align-items:center;gap:18px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:18px 22px">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none;filter:drop-shadow(0 0 8px rgba(124,92,255,0.3))"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarm)" stroke-width="4" stroke-linecap="round" stroke-dasharray="63.2 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:19px;color:#EDEBFF;letter-spacing:-0.01em">Ship the MCP server</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:5px">4/7 · last touched 2h ago</div>
+              </div>
+              <div style="width:72px;height:3px;border-radius:2px;background:rgba(237,235,255,0.08);position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:57%;background:linear-gradient(90deg,#7C5CFF,#FF9E45)"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:14px;padding:18px 22px;opacity:0.75">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round" stroke-dasharray="18.4 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:19px;color:#B9B8CC;letter-spacing:-0.01em">Migrate blog to Astro</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:5px">1/6 · last touched 12d ago · cooling</div>
+              </div>
+              <div style="width:72px;height:3px;border-radius:2px;background:rgba(237,235,255,0.06);position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:17%;background:#8B8AA3"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;background:#181A2A;border:1px solid rgba(232,184,75,0.22);border-radius:14px;padding:18px 22px">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none"><circle cx="24" cy="24" r="20" fill="none" stroke="#E8B84B" stroke-width="4"></circle><circle cx="24" cy="24" r="9" fill="url(#gSeal)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:19px;color:#EDEBFF;letter-spacing:-0.01em">Learn CRDTs properly</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:5px">sealed 2026-06-18 · 5/5 · 3 verified</div>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#E8B84B;border:1px solid rgba(232,184,75,0.35);border-radius:6px;padding:3px 8px">sealed</span>
+            </div>
+          </div>
+
+          <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em">MILESTONE ROW — VERIFIED / CHECKED / OPEN</div>
+            <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid rgba(237,235,255,0.06)">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;width:22px">01</span>
+                <span style="flex:1;font-family:'Satoshi';font-size:15px;color:#EDEBFF">Read abstract and intro</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5BD8A6;background:rgba(91,216,166,0.1);border:1px solid rgba(91,216,166,0.3);border-radius:6px;padding:3px 9px">
+                  <svg width="12" height="13" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  verified</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid rgba(237,235,255,0.06)">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;width:22px">02</span>
+                <span style="flex:1;font-family:'Satoshi';font-size:15px;color:#EDEBFF">Scaled dot-product attention</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5BD8A6;border:1px solid rgba(91,216,166,0.25);border-radius:6px;padding:3px 9px">
+                  <svg width="11" height="9" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#5BD8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  checked</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;padding:15px 20px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;width:22px">03</span>
+                <span style="flex:1;font-family:'Satoshi';font-size:15px;color:#B9B8CC">Positional encodings</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.12);border-radius:6px;padding:3px 9px">open</span>
+              </div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-top:8px">CHECKLIST ITEM · tick = 200ms snap + one particle</div>
+            <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:6px 20px">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(237,235,255,0.05)">
+                <span style="width:18px;height:18px;border-radius:5px;background:#5BD8A6;display:inline-flex;align-items:center;justify-content:center"><svg width="10" height="8" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#0E0F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                <span style="font-family:'Satoshi';font-size:14px;color:#8B8AA3;text-decoration:line-through">Sketch sinusoid intuition</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+                <span style="width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(237,235,255,0.25)"></span>
+                <span style="font-family:'Satoshi';font-size:14px;color:#EDEBFF">Compare with learned embeddings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:28px;align-items:flex-start">
+          <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em">ATTACHMENT CHIP · AI ATTRIBUTION TAG</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <span style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#EDEBFF;background:#181A2A;border:1px solid rgba(237,235,255,0.1);border-radius:8px;padding:7px 12px"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1 h7 l3 3 v9 h-10 z" fill="none" stroke="#8B8AA3" stroke-width="1.2"></path></svg>attention-notes.md</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#EDEBFF;background:#181A2A;border:1px solid rgba(237,235,255,0.1);border-radius:8px;padding:7px 12px"><svg width="13" height="13" viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="#8B8AA3" stroke-width="1.2"></circle><path d="M2 6.5 h9 M6.5 2 c2.5 2.5 2.5 6.5 0 9 c-2.5 -2.5 -2.5 -6.5 0 -9" fill="none" stroke="#8B8AA3" stroke-width="1"></path></svg>arxiv.org/abs/1706.03762</span>
+              <span style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#A99BFF;background:rgba(124,92,255,0.1);border:1px solid rgba(124,92,255,0.3);border-radius:7px;padding:6px 11px">⌁ created by Claude · 2026-07-06</span>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-top:10px">QUIZ VERDICT BANNERS</div>
+            <div style="display:flex;align-items:center;gap:12px;background:rgba(91,216,166,0.08);border:1px solid rgba(91,216,166,0.3);border-radius:10px;padding:14px 18px">
+              <svg width="16" height="17" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-family:'Satoshi';font-weight:700;font-size:14px;color:#5BD8A6">Passed — milestone verified</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;background:rgba(237,235,255,0.04);border:1px solid rgba(237,235,255,0.12);border-radius:10px;padding:14px 18px">
+              <span style="font-family:'Satoshi';font-weight:700;font-size:14px;color:#B9B8CC">Not yet — review and retry</span>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em">MOMENTUM BAR · 14 DAYS, ONE TICK PER DAY TOUCHED</div>
+            <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:22px">
+              <div style="display:flex;gap:6px;align-items:flex-end;height:34px">
+                <div style="flex:1;height:12px;border-radius:3px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:20px;border-radius:3px;background:rgba(124,92,255,0.45)"></div>
+                <div style="flex:1;height:12px;border-radius:3px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:24px;border-radius:3px;background:rgba(124,92,255,0.6)"></div>
+                <div style="flex:1;height:28px;border-radius:3px;background:rgba(138,88,235,0.7)"></div>
+                <div style="flex:1;height:12px;border-radius:3px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:12px;border-radius:3px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:22px;border-radius:3px;background:rgba(168,104,190,0.75)"></div>
+                <div style="flex:1;height:28px;border-radius:3px;background:rgba(198,120,140,0.8)"></div>
+                <div style="flex:1;height:12px;border-radius:3px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:26px;border-radius:3px;background:rgba(228,136,100,0.85)"></div>
+                <div style="flex:1;height:30px;border-radius:3px;background:rgba(255,148,74,0.9)"></div>
+                <div style="flex:1;height:24px;border-radius:3px;background:#FF9E45"></div>
+                <div style="flex:1;height:34px;border-radius:3px;background:#FF9E45;box-shadow:0 0 10px rgba(255,158,69,0.5)"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8B8AA3"><span>14d ago</span><span>today</span></div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-top:10px">TYPE RAMP · 40/28/20/16/14/12</div>
+            <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-0.025em;color:#EDEBFF">Seal the loop</div>
+              <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:28px;letter-spacing:-0.02em;color:#EDEBFF">Path title</div>
+              <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:20px;color:#EDEBFF">Milestone heading</div>
+              <div style="font-family:'Satoshi';font-size:16px;color:#EDEBFF">Body — Satoshi, warm and plain.</div>
+              <div style="font-family:'Satoshi';font-size:14px;color:#8B8AA3">Secondary — muted.</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3">3/7 · 2026-07-06 · machine-touched data</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="dv-turn" id="g2">
+  <div class="dv-thd"><a class="dv-tid" href="#g2">B</a><span class="dv-tname">Core screens — dark, 1200px</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>6.1 Home — "Now"</div>
+      <div class="dv-card" data-screen-label="6.1 Home" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#EDEBFF;font-weight:700">Now</span><span style="color:#8B8AA3">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="padding:56px 120px 72px;max-width:960px;margin:0 auto">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
+            <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:28px;letter-spacing:-0.02em;color:#EDEBFF">Evening, {{ userName }}.</div>
+            <div style="width:300px">
+              <div style="display:flex;gap:5px;align-items:flex-end;height:26px">
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:15px;border-radius:2px;background:rgba(124,92,255,0.45)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:18px;border-radius:2px;background:rgba(124,92,255,0.6)"></div>
+                <div style="flex:1;height:21px;border-radius:2px;background:rgba(138,88,235,0.7)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:16px;border-radius:2px;background:rgba(168,104,190,0.75)"></div>
+                <div style="flex:1;height:21px;border-radius:2px;background:rgba(198,120,140,0.8)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:19px;border-radius:2px;background:rgba(228,136,100,0.85)"></div>
+                <div style="flex:1;height:23px;border-radius:2px;background:rgba(255,148,74,0.9)"></div>
+                <div style="flex:1;height:17px;border-radius:2px;background:#FF9E45"></div>
+                <div style="flex:1;height:26px;border-radius:2px;background:#FF9E45;box-shadow:0 0 8px rgba(255,158,69,0.5)"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#8B8AA3"><span>14d</span><span>today</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:36px;background:#181A2A;border:1px solid rgba(237,235,255,0.09);border-radius:18px;padding:40px 44px;box-shadow:0 12px 40px rgba(0,0,0,0.35)">
+            <div style="display:flex;align-items:center;gap:28px">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none;filter:drop-shadow(0 0 10px rgba(124,92,255,0.35))"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarm)" stroke-width="4" stroke-linecap="round" stroke-dasharray="63.2 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3">Ship the MCP server · milestone 5/7</div>
+                <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:40px;line-height:1.08;letter-spacing:-0.025em;color:#EDEBFF;margin-top:8px;text-wrap:balance">Write the tool schema for path capture</div>
+                <div style="font-family:'Satoshi';font-size:14px;color:#8B8AA3;margin-top:10px">2 checklist items left · last touched 2h ago</div>
+              </div>
+              <button style="flex:none;background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:15px 30px;font-family:'Satoshi';font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 18px rgba(124,92,255,0.35)">Continue</button>
+            </div>
+          </div>
+
+          <div style="margin-top:48px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;letter-spacing:0.08em;margin-bottom:16px">COOLING DOWN</div>
+            <div style="display:flex;gap:16px">
+              <div style="display:flex;align-items:center;gap:14px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:12px;padding:14px 18px;opacity:0.65">
+                <svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="18.4 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:14px;color:#B9B8CC">Migrate blog to Astro</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:3px">1/6 · 12d cold</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:12px;padding:14px 18px;opacity:0.75">
+                <svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round" stroke-dasharray="36.9 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:14px;color:#B9B8CC">Learn Rust ownership deeply</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:3px">3/9 · 9d cold</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:12px;padding:14px 18px;opacity:0.85">
+                <svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#9D93B8" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" stroke-dasharray="69.1 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:14px;color:#B9B8CC">Set up home lab backups</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:3px">5/8 · 7d cold</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1d">
+      <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>6.2 Paths index — sorted by warmth</div>
+      <div class="dv-card" data-screen-label="6.2 Paths index" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#8B8AA3">Now</span><span style="color:#EDEBFF;font-weight:700">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="padding:48px 120px 64px;max-width:960px;margin:0 auto">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px">
+              <span style="color:#EDEBFF;background:rgba(124,92,255,0.18);border:1px solid rgba(124,92,255,0.4);border-radius:8px;padding:7px 14px">open 4</span>
+              <span style="color:#8B8AA3;border:1px solid rgba(237,235,255,0.1);border-radius:8px;padding:7px 14px">sealed 5</span>
+              <span style="color:#8B8AA3;border:1px solid rgba(237,235,255,0.1);border-radius:8px;padding:7px 14px">abandoned 2</span>
+            </div>
+            <button style="background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:11px 20px;font-family:'Satoshi';font-weight:700;font-size:14px;cursor:pointer">New path</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:28px">
+            <div style="display:flex;align-items:center;gap:20px;background:#181A2A;border:1px solid rgba(237,235,255,0.09);border-radius:14px;padding:20px 26px">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none;filter:drop-shadow(0 0 8px rgba(124,92,255,0.3))"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarm)" stroke-width="4" stroke-linecap="round" stroke-dasharray="63.2 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:21px;letter-spacing:-0.015em;color:#EDEBFF">Ship the MCP server</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:6px">4/7 · last touched 2h ago</div>
+              </div>
+              <div style="width:80px;height:3px;border-radius:2px;background:rgba(237,235,255,0.08);position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:57%;background:linear-gradient(90deg,#7C5CFF,#FF9E45)"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:20px 26px">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none;filter:drop-shadow(0 0 6px rgba(124,92,255,0.22))"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarm)" stroke-width="4" stroke-linecap="round" stroke-dasharray="47.4 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:21px;letter-spacing:-0.015em;color:#EDEBFF">Read Attention Is All You Need</div>
+                  <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#A99BFF;background:rgba(124,92,255,0.1);border:1px solid rgba(124,92,255,0.3);border-radius:6px;padding:3px 8px">⌁ Claude</span>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:6px">3/7 · last touched 1d ago</div>
+              </div>
+              <div style="width:80px;height:3px;border-radius:2px;background:rgba(237,235,255,0.08);position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:43%;background:linear-gradient(90deg,#7C5CFF,#FF9E45)"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;background:#171827;border:1px solid rgba(237,235,255,0.06);border-radius:14px;padding:20px 26px;opacity:0.82">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.07)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#9D93B8" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round" stroke-dasharray="36.9 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:21px;letter-spacing:-0.015em;color:#D4D2E8">Learn Rust ownership deeply</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:6px">3/9 · last touched 9d ago · cooling</div>
+              </div>
+              <div style="width:80px;height:3px;border-radius:2px;background:rgba(237,235,255,0.06);position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:33%;background:#9D93B8"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:14px;padding:20px 26px;opacity:0.6">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="18.4 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:21px;letter-spacing:-0.015em;color:#B9B8CC">Migrate blog to Astro</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;margin-top:6px">1/6 · last touched 12d ago · cold</div>
+              </div>
+              <div style="width:80px;height:3px;border-radius:2px;background:rgba(237,235,255,0.05);position:relative;overflow:hidden"><div style="position:absolute;inset:0;width:17%;background:#8B8AA3"></div></div>
+            </div>
+          </div>
+          <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5A5970;margin-top:22px">the bottom of this list is literally going cold</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1e">
+      <div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>6.3 Path detail — milestone timeline</div>
+      <div class="dv-card" data-screen-label="6.3 Path detail" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#8B8AA3">Now</span><span style="color:#EDEBFF;font-weight:700">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="padding:48px 120px 64px;max-width:960px;margin:0 auto">
+          <div style="display:flex;gap:36px;align-items:center">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="flex:none;filter:drop-shadow(0 0 14px rgba(124,92,255,0.3))">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="8" stroke-linecap="round" stroke-dasharray="287.5 39.2" transform="rotate(-68 60 60)"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#gWarm)" stroke-width="8" stroke-linecap="round" stroke-dasharray="123.2 400" transform="rotate(-68 60 60)"></circle>
+              <text x="60" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="17" fill="#EDEBFF">3/7</text>
+            </svg>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <h1 style="margin:0;font-family:'Bricolage Grotesque';font-weight:700;font-size:40px;letter-spacing:-0.025em;color:#EDEBFF">Read Attention Is All You Need</h1>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap">
+                <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#A99BFF;background:rgba(124,92,255,0.1);border:1px solid rgba(124,92,255,0.3);border-radius:7px;padding:5px 10px">⌁ created by Claude · 2026-06-28</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3">created 2026-06-28 · last touched 1d ago · 3 sealed · 2 verified</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:44px;position:relative;padding-left:56px">
+            <div style="position:absolute;left:19px;top:14px;width:3px;height:172px;border-radius:2px;background:linear-gradient(180deg,#7C5CFF,#C77E8E,#FF9E45)"></div>
+            <div style="position:absolute;left:19px;top:186px;width:3px;bottom:14px;border-radius:2px;background:rgba(237,235,255,0.08)"></div>
+
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#0E0F1A;border:2.5px solid #7C5CFF;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#A99BFF">1</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#EDEBFF">Read abstract and intro</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5BD8A6;background:rgba(91,216,166,0.1);border:1px solid rgba(91,216,166,0.3);border-radius:6px;padding:3px 9px"><svg width="11" height="12" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>verified</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#0E0F1A;border:2.5px solid #A570C8;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#C9A8E0">2</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#EDEBFF">Scaled dot-product attention</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5BD8A6;border:1px solid rgba(91,216,166,0.25);border-radius:6px;padding:3px 9px"><svg width="10" height="8" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#5BD8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>checked</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#0E0F1A;border:2.5px solid #FF9E45;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#FFC08A">3</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#EDEBFF">Multi-head attention</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5BD8A6;background:rgba(91,216,166,0.1);border:1px solid rgba(91,216,166,0.3);border-radius:6px;padding:3px 9px"><svg width="11" height="12" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>verified</span>
+            </div>
+
+            <div style="position:relative;background:#181A2A;border:1px solid rgba(237,235,255,0.1);border-radius:14px;padding:20px 24px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;top:20px;width:22px;height:22px;border-radius:50%;background:#181A2A;border:2.5px solid rgba(237,235,255,0.25);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#B9B8CC">4</span>
+              <div style="display:flex;align-items:center;gap:14px">
+                <span style="flex:1;font-family:'Bricolage Grotesque';font-weight:600;font-size:20px;color:#EDEBFF">Positional encodings</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.12);border-radius:6px;padding:3px 9px">open</span>
+              </div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:11px"><span style="width:16px;height:16px;border-radius:4px;background:#5BD8A6;display:inline-flex;align-items:center;justify-content:center"><svg width="9" height="7" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#0E0F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-family:'Satoshi';font-size:14px;color:#8B8AA3;text-decoration:line-through">Sketch sinusoid intuition</span></div>
+                <div style="display:flex;align-items:center;gap:11px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(237,235,255,0.25)"></span><span style="font-family:'Satoshi';font-size:14px;color:#EDEBFF">Compare with learned embeddings</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
+                <span style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#EDEBFF;background:rgba(237,235,255,0.05);border:1px solid rgba(237,235,255,0.1);border-radius:7px;padding:5px 10px"><svg width="10" height="12" viewBox="0 0 12 14"><path d="M1 1 h7 l3 3 v9 h-10 z" fill="none" stroke="#8B8AA3" stroke-width="1.2"></path></svg>pe-notes.md</span>
+                <span style="font-family:'Satoshi';font-size:13px;color:#8B8AA3;font-style:italic">"The sinusoids let the model attend by relative offset…"</span>
+              </div>
+            </div>
+
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px;opacity:0.7">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#0E0F1A;border:2.5px solid rgba(237,235,255,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8B8AA3">5</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#B9B8CC">Training regime and results</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.1);border-radius:6px;padding:3px 9px">open</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px;opacity:0.7">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#0E0F1A;border:2.5px solid rgba(237,235,255,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8B8AA3">6</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#B9B8CC">Reproduce figure 1 from scratch</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.1);border-radius:6px;padding:3px 9px">open</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;opacity:0.7">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#0E0F1A;border:2.5px solid rgba(237,235,255,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8B8AA3">7</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#B9B8CC">Write a one-page summary note</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.1);border-radius:6px;padding:3px 9px">open</span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid rgba(237,235,255,0.06)">
+            <span style="font-family:'Satoshi';font-size:13px;color:#5A5970">Abandoning is allowed. Sealed later is better than open forever.</span>
+            <span style="font-family:'Satoshi';font-size:13.5px;color:#8B8AA3;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Abandon path</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="dv-turn" id="g3">
+  <div class="dv-thd"><a class="dv-tid" href="#g3">B·2</a><span class="dv-tname">Core screens — milestone, create, quiz, ceremony</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1f">
+      <div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>6.4 Milestone detail — checklist / notes / attachments</div>
+      <div class="dv-card" data-screen-label="6.4 Milestone detail" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#8B8AA3">Now</span><span style="color:#EDEBFF;font-weight:700">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="padding:44px 120px 60px;max-width:960px;margin:0 auto">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3">Read Attention Is All You Need / milestone 4/7</div>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:10px">
+            <h1 style="margin:0;font-family:'Bricolage Grotesque';font-weight:700;font-size:36px;letter-spacing:-0.02em;color:#EDEBFF">Positional encodings</h1>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.12);border-radius:6px;padding:4px 10px">open</span>
+          </div>
+
+          <div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+            <div style="display:flex;flex-direction:column;gap:24px">
+              <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:22px 26px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-bottom:14px">CHECKLIST · 1/3</div>
+                <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(237,235,255,0.05)">
+                  <span style="width:18px;height:18px;border-radius:5px;background:#5BD8A6;display:inline-flex;align-items:center;justify-content:center"><svg width="10" height="8" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#0E0F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                  <span style="font-family:'Satoshi';font-size:14.5px;color:#8B8AA3;text-decoration:line-through">Sketch sinusoid intuition</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(237,235,255,0.05)">
+                  <span style="width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(237,235,255,0.25)"></span>
+                  <span style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Compare with learned embeddings</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:9px 0">
+                  <span style="width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(237,235,255,0.25)"></span>
+                  <span style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Explain why frequencies are geometric</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:12px;font-family:'Satoshi';font-size:13.5px;color:#5A5970"><span style="font-size:16px;line-height:1">+</span> Add item</div>
+              </div>
+              <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:22px 26px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-bottom:14px">ATTACHMENTS</div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <span style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#EDEBFF;background:rgba(237,235,255,0.04);border:1px solid rgba(237,235,255,0.1);border-radius:8px;padding:8px 13px"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1 h7 l3 3 v9 h-10 z" fill="none" stroke="#8B8AA3" stroke-width="1.2"></path></svg>pe-notes.md</span>
+                  <span style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#EDEBFF;background:rgba(237,235,255,0.04);border:1px solid rgba(237,235,255,0.1);border-radius:8px;padding:8px 13px"><svg width="13" height="13" viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="#8B8AA3" stroke-width="1.2"></circle><path d="M2 6.5 h9 M6.5 2 c2.5 2.5 2.5 6.5 0 9 c-2.5 -2.5 -2.5 -6.5 0 -9" fill="none" stroke="#8B8AA3" stroke-width="1"></path></svg>jalammar.github.io/illustrated-transformer</span>
+                </div>
+                <div style="margin-top:14px;border:1.5px dashed rgba(237,235,255,0.14);border-radius:10px;padding:18px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#5A5970">drop files here</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:24px">
+              <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:14px;padding:22px 26px;flex:1">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-bottom:14px">NOTES</div>
+                <div style="font-family:'Satoshi';font-size:15px;line-height:1.65;color:#D4D2E8">
+                  <p style="margin:0 0 12px">The sinusoids let the model attend by <em>relative</em> offset — PE(pos+k) is a linear function of PE(pos).</p>
+                  <p style="margin:0 0 12px">Open question for the quiz: why do learned embeddings perform ~the same but sinusoids extrapolate to longer sequences?</p>
+                  <p style="margin:0;color:#5A5970">Write here…</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px">
+                <button style="flex:1;background:rgba(237,235,255,0.06);color:#EDEBFF;border:1px solid rgba(237,235,255,0.14);border-radius:10px;padding:15px 0;font-family:'Satoshi';font-weight:700;font-size:15px;cursor:pointer">Mark complete</button>
+                <button style="flex:1;background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:15px 0;font-family:'Satoshi';font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 16px rgba(124,92,255,0.3)"><svg width="13" height="14" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#fff" stroke-width="1.3"></path></svg>Verify with AI</button>
+              </div>
+              <div style="font-family:'Satoshi';font-size:12.5px;color:#5A5970;text-align:center;margin-top:-10px">verified fills the segment with a shield-tick and a brief gold glint</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1g">
+      <div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>6.5 Create path — manual + import from AI</div>
+      <div class="dv-card" data-screen-label="6.5 Create path" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#8B8AA3">Now</span><span style="color:#EDEBFF;font-weight:700">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="padding:44px 0 64px;max-width:640px;margin:0 auto">
+          <h1 style="margin:0;font-family:'Bricolage Grotesque';font-weight:700;font-size:32px;letter-spacing:-0.02em;color:#EDEBFF">New path</h1>
+          <div style="display:flex;gap:6px;margin-top:20px;background:rgba(237,235,255,0.05);border:1px solid rgba(237,235,255,0.08);border-radius:10px;padding:4px;width:fit-content">
+            <span style="font-family:'Satoshi';font-weight:600;font-size:13.5px;color:#8B8AA3;padding:8px 18px;border-radius:7px">Manual</span>
+            <span style="font-family:'Satoshi';font-weight:700;font-size:13.5px;color:#EDEBFF;background:#7C5CFF;padding:8px 18px;border-radius:7px">Import from AI</span>
+          </div>
+
+          <div style="margin-top:24px;background:rgba(124,92,255,0.06);border:1.5px dashed rgba(124,92,255,0.35);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:14px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#A99BFF">⌁</span>
+            <span style="font-family:'Satoshi';font-size:14px;color:#B9B8CC">Draft received from <span style="color:#A99BFF">Claude</span> via MCP · 2026-07-06 21:14 — trim and reorder below, then confirm.</span>
+          </div>
+
+          <div style="margin-top:24px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-bottom:8px">TITLE</div>
+            <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.12);border-radius:10px;padding:14px 18px;font-family:'Bricolage Grotesque';font-weight:600;font-size:20px;color:#EDEBFF">Learn io_uring by building a file server</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin:18px 0 8px">DESCRIPTION</div>
+            <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:10px;padding:14px 18px;font-family:'Satoshi';font-size:14.5px;color:#B9B8CC">From the 2026-07-06 conversation about async I/O. Ends with a working static file server benchmarked against epoll.</div>
+          </div>
+
+          <div style="margin-top:24px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em">MILESTONES · 5 · drag to reorder</span>
+              <span style="font-family:'Satoshi';font-size:12.5px;color:#5A5970">preview matches the timeline exactly</span>
+            </div>
+            <div style="position:relative;padding-left:44px">
+              <div style="position:absolute;left:15px;top:14px;bottom:14px;width:3px;border-radius:2px;background:rgba(237,235,255,0.08)"></div>
+              <div style="position:relative;display:flex;align-items:center;gap:12px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:10px;padding:13px 16px;margin-bottom:8px">
+                <span style="position:absolute;left:-37px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2px solid rgba(237,235,255,0.2);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">1</span>
+                <svg width="10" height="14" viewBox="0 0 10 14" style="flex:none;opacity:0.4"><circle cx="2.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle></svg>
+                <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Read the io_uring design doc</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5A5970;cursor:pointer">remove</span>
+              </div>
+              <div style="position:relative;display:flex;align-items:center;gap:12px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:10px;padding:13px 16px;margin-bottom:8px">
+                <span style="position:absolute;left:-37px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2px solid rgba(237,235,255,0.2);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">2</span>
+                <svg width="10" height="14" viewBox="0 0 10 14" style="flex:none;opacity:0.4"><circle cx="2.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle></svg>
+                <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Write a hello-world ring: cat a file</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5A5970;cursor:pointer">remove</span>
+              </div>
+              <div style="position:relative;display:flex;align-items:center;gap:12px;background:#1D1F33;border:1px solid rgba(124,92,255,0.4);border-radius:10px;padding:13px 16px;margin-bottom:8px;box-shadow:0 6px 18px rgba(0,0,0,0.4)">
+                <span style="position:absolute;left:-37px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2px solid #7C5CFF;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#A99BFF">3</span>
+                <svg width="10" height="14" viewBox="0 0 10 14" style="flex:none;opacity:0.9"><circle cx="2.5" cy="2.5" r="1.4" fill="#A99BFF"></circle><circle cx="7.5" cy="2.5" r="1.4" fill="#A99BFF"></circle><circle cx="2.5" cy="7" r="1.4" fill="#A99BFF"></circle><circle cx="7.5" cy="7" r="1.4" fill="#A99BFF"></circle><circle cx="2.5" cy="11.5" r="1.4" fill="#A99BFF"></circle><circle cx="7.5" cy="11.5" r="1.4" fill="#A99BFF"></circle></svg>
+                <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Buffered vs registered buffers benchmark</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5A5970;cursor:pointer">remove</span>
+              </div>
+              <div style="position:relative;display:flex;align-items:center;gap:12px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:10px;padding:13px 16px;margin-bottom:8px">
+                <span style="position:absolute;left:-37px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2px solid rgba(237,235,255,0.2);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">4</span>
+                <svg width="10" height="14" viewBox="0 0 10 14" style="flex:none;opacity:0.4"><circle cx="2.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle></svg>
+                <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Build the static file server</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5A5970;cursor:pointer">remove</span>
+              </div>
+              <div style="position:relative;display:flex;align-items:center;gap:12px;background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:10px;padding:13px 16px">
+                <span style="position:absolute;left:-37px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2px solid rgba(237,235,255,0.2);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">5</span>
+                <svg width="10" height="14" viewBox="0 0 10 14" style="flex:none;opacity:0.4"><circle cx="2.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="2.5" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="7" r="1.4" fill="#8B8AA3"></circle><circle cx="2.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle><circle cx="7.5" cy="11.5" r="1.4" fill="#8B8AA3"></circle></svg>
+                <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Benchmark against epoll, write up results</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5A5970;cursor:pointer">remove</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;margin-top:28px">
+            <button style="flex:1;background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:15px 0;font-family:'Satoshi';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 16px rgba(124,92,255,0.3)">Create path</button>
+            <button style="background:transparent;color:#8B8AA3;border:1px solid rgba(237,235,255,0.12);border-radius:10px;padding:15px 24px;font-family:'Satoshi';font-weight:600;font-size:15px;cursor:pointer">Discard draft</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1h">
+      <div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>6.6 Quiz — focused mode, no nav</div>
+      <div class="dv-card" data-screen-label="6.6 Quiz" style="width:1200px">
+        <div style="min-height:720px;display:flex;flex-direction:column;align-items:center;padding:48px 0 56px">
+          <div style="width:640px;display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3">Read Attention Is All You Need / Positional encodings · verification</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5A5970;cursor:pointer">esc to exit</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:26px">
+            <span style="width:8px;height:8px;border-radius:50%;background:#5BD8A6"></span>
+            <span style="width:8px;height:8px;border-radius:50%;background:#7C5CFF;box-shadow:0 0 8px rgba(124,92,255,0.6)"></span>
+            <span style="width:8px;height:8px;border-radius:50%;background:rgba(237,235,255,0.15)"></span>
+            <span style="width:8px;height:8px;border-radius:50%;background:rgba(237,235,255,0.15)"></span>
+          </div>
+          <div style="width:640px;margin-top:36px;background:#181A2A;border:1px solid rgba(237,235,255,0.1);border-radius:16px;padding:36px 40px;box-shadow:0 16px 48px rgba(0,0,0,0.4)">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;letter-spacing:0.08em">QUESTION 2 OF 4</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:26px;line-height:1.3;letter-spacing:-0.015em;color:#EDEBFF;margin-top:14px;text-wrap:pretty">Why can sinusoidal positional encodings generalize to sequence lengths longer than any seen in training?</div>
+            <div style="margin-top:26px;background:#0E0F1A;border:1px solid rgba(237,235,255,0.1);border-radius:10px;padding:18px 20px;min-height:110px;font-family:'Satoshi';font-size:15px;line-height:1.6;color:#D4D2E8">Because the encoding is a fixed function of position rather than a lookup table — any position maps to a valid vector, and relative offsets stay linear…<span style="display:inline-block;width:2px;height:18px;background:#7C5CFF;vertical-align:-3px;margin-left:2px"></span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:22px">
+              <span style="font-family:'Satoshi';font-size:13px;color:#5A5970">Answer in your own words. Claude grades for understanding, not phrasing.</span>
+              <button style="background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:12px 26px;font-family:'Satoshi';font-weight:700;font-size:14.5px;cursor:pointer">Submit answer</button>
+            </div>
+          </div>
+          <div style="width:640px;margin-top:28px;display:flex;align-items:center;gap:12px;background:rgba(91,216,166,0.07);border:1px solid rgba(91,216,166,0.25);border-radius:12px;padding:16px 20px">
+            <svg width="17" height="18" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span style="font-family:'Satoshi';font-size:14px;color:#B9B8CC"><span style="color:#5BD8A6;font-weight:700">Question 1 passed.</span> On a full pass this milestone becomes <span style="color:#5BD8A6">verified</span> — the premium state.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1i">
+      <div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>6.7 Seal ceremony — animates on load, ≤2.5s, skippable (reduced-motion: static)</div>
+      <div class="dv-card" data-screen-label="6.7 Seal ceremony" style="width:1200px">
+        <div style="min-height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 0;background:radial-gradient(ellipse 60% 50% at 50% 38%, rgba(124,92,255,0.08), transparent 70%), #0E0F1A">
+          <div style="position:relative;width:280px;height:280px">
+            <svg width="280" height="280" viewBox="0 0 280 280" style="position:absolute;inset:0">
+              <circle cx="140" cy="140" r="124" fill="none" stroke="rgba(237,235,255,0.08)" stroke-width="14" stroke-linecap="round" stroke-dasharray="685.6 93.5" transform="rotate(-68 140 140)"></circle>
+              <circle class="cer-anim cer-close" cx="140" cy="140" r="124" fill="none" stroke="url(#gWarm)" stroke-width="14" stroke-linecap="round" stroke-dasharray="617 900" transform="rotate(-68 140 140)" style="animation:ringClose 0.9s cubic-bezier(0.6,0,0.3,1) 0.4s forwards"></circle>
+              <circle class="cer-anim cer-gold" cx="140" cy="140" r="124" fill="none" stroke="#E8B84B" stroke-width="14" style="opacity:0;animation:goldIn 0.7s ease-out 1.3s forwards;filter:drop-shadow(0 0 18px rgba(232,184,75,0.45))"></circle>
+            </svg>
+            <div class="cer-anim cer-stamp" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:stampIn 0.55s cubic-bezier(0.34,1.4,0.5,1) 1.75s forwards">
+              <svg width="112" height="112" viewBox="0 0 96 96" style="filter:drop-shadow(0 10px 22px rgba(0,0,0,0.5))">
+                <circle cx="48" cy="48" r="42" fill="url(#gSeal)"></circle>
+                <circle cx="48" cy="48" r="34" fill="none" stroke="rgba(122,86,20,0.55)" stroke-width="2"></circle>
+                <circle cx="48" cy="48" r="30" fill="none" stroke="rgba(255,240,200,0.5)" stroke-width="1.5"></circle>
+                <circle cx="48" cy="48" r="16" fill="none" stroke="rgba(74,50,8,0.7)" stroke-width="5" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 48 48)"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="cer-anim cer-rise" style="text-align:center;margin-top:44px;opacity:0;animation:riseIn 0.5s ease-out 2.1s forwards">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#E8B84B;letter-spacing:0.14em">SEALED</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:40px;letter-spacing:-0.025em;color:#EDEBFF;margin-top:10px">Ship the MCP server</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8B8AA3;margin-top:14px">23 days · 7 milestones · 4 verified</div>
+            <div style="display:flex;gap:14px;justify-content:center;margin-top:36px">
+              <button style="background:linear-gradient(140deg,#F6D98A,#E8B84B 55%,#C9973B);color:#2A1F05;border:none;border-radius:10px;padding:14px 26px;font-family:'Satoshi';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 22px rgba(232,184,75,0.3)">Get certificate (PDF)</button>
+              <button style="background:transparent;color:#EDEBFF;border:1px solid rgba(237,235,255,0.16);border-radius:10px;padding:14px 26px;font-family:'Satoshi';font-weight:600;font-size:15px;cursor:pointer">To the Vault</button>
+            </div>
+          </div>
+          <div style="position:absolute"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="dv-turn" id="g4">
+  <div class="dv-thd"><a class="dv-tid" href="#g4">B·3</a><span class="dv-tname">Core screens — vault, certificate, settings, empty</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1j">
+      <div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a>6.8 The Vault — museum-quiet trophy wall</div>
+      <div class="dv-card" data-screen-label="6.8 Vault" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#8B8AA3">Now</span><span style="color:#8B8AA3">Paths</span><span style="color:#EDEBFF;font-weight:700">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="padding:64px 120px 72px">
+          <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8B8AA3;letter-spacing:0.16em">THE VAULT · 5 SEALED</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px;margin-top:56px;max-width:900px;margin-left:auto;margin-right:auto">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+              <svg width="128" height="128" viewBox="0 0 120 120" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5))"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8B84B" stroke-width="7"></circle><circle cx="60" cy="60" r="26" fill="url(#gSeal)"></circle><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(74,50,8,0.65)" stroke-width="4" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 60 60)"></circle></svg>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;letter-spacing:-0.01em;color:#EDEBFF">Ship the MCP server</div><div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;margin-top:6px">2026-07-06 · 7/7 · 4 verified</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+              <svg width="128" height="128" viewBox="0 0 120 120" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5))"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8B84B" stroke-width="7"></circle><circle cx="60" cy="60" r="26" fill="url(#gSeal)"></circle><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(74,50,8,0.65)" stroke-width="4" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 60 60)"></circle></svg>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;letter-spacing:-0.01em;color:#EDEBFF">Learn CRDTs properly</div><div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;margin-top:6px">2026-06-18 · 5/5 · 3 verified</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+              <svg width="128" height="128" viewBox="0 0 120 120" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5))"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8B84B" stroke-width="7"></circle><circle cx="60" cy="60" r="26" fill="url(#gSeal)"></circle><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(74,50,8,0.65)" stroke-width="4" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 60 60)"></circle></svg>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;letter-spacing:-0.01em;color:#EDEBFF">Run a sub-90 10k</div><div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;margin-top:6px">2026-05-30 · 8/8 · 2 verified</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+              <svg width="128" height="128" viewBox="0 0 120 120" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5))"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8B84B" stroke-width="7"></circle><circle cx="60" cy="60" r="26" fill="url(#gSeal)"></circle><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(74,50,8,0.65)" stroke-width="4" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 60 60)"></circle></svg>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;letter-spacing:-0.01em;color:#EDEBFF">Read The Mythical Man-Month</div><div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;margin-top:6px">2026-04-12 · 6/6 · 6 verified</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+              <svg width="128" height="128" viewBox="0 0 120 120" style="filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5))"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8B84B" stroke-width="7"></circle><circle cx="60" cy="60" r="26" fill="url(#gSeal)"></circle><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(74,50,8,0.65)" stroke-width="4" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 60 60)"></circle></svg>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:18px;letter-spacing:-0.01em;color:#EDEBFF">Ship the personal site redesign</div><div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8B8AA3;margin-top:6px">2026-03-02 · 4/4 · 1 verified</div></div>
+            </div>
+          </div>
+          <div style="margin-top:72px;border-top:1px solid rgba(237,235,255,0.06);padding-top:24px;max-width:900px;margin-left:auto;margin-right:auto">
+            <div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#5A5970;cursor:pointer"><svg width="9" height="6" viewBox="0 0 9 6"><path d="M1 1 L4.5 4.5 L8 1" fill="none" stroke="#5A5970" stroke-width="1.4" stroke-linecap="round"></path></svg>ABANDONED · 2</div>
+            <div style="display:flex;gap:32px;margin-top:20px;opacity:0.55">
+              <div style="display:flex;align-items:center;gap:12px"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" transform="rotate(-68 24 24)"></circle></svg><div><div style="font-family:'Satoshi';font-size:14px;color:#B9B8CC">Daily Anki reviews</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:2px">abandoned 2026-02-11</div></div></div>
+              <div style="display:flex;align-items:center;gap:12px"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" transform="rotate(-68 24 24)"></circle></svg><div><div style="font-family:'Satoshi';font-size:14px;color:#B9B8CC">Learn Blender</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;margin-top:2px">abandoned 2025-12-03</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1k">
+      <div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a>6.9 Certificate — A4 landscape, ink · recipient name is tweakable</div>
+      <div class="dv-card" data-screen-label="6.9 Certificate dark" style="width:1123px">
+        <div style="position:relative;width:1123px;height:794px;background:#0E0F1A;overflow:hidden">
+          <svg width="820" height="820" viewBox="0 0 280 280" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0.05">
+            <circle cx="140" cy="140" r="124" fill="none" stroke="#E8B84B" stroke-width="14"></circle>
+            <circle cx="140" cy="140" r="40" fill="#E8B84B"></circle>
+          </svg>
+          <div style="position:absolute;inset:26px;border:1.5px solid rgba(232,184,75,0.45)"></div>
+          <div style="position:absolute;inset:34px;border:1px solid rgba(232,184,75,0.22)"></div>
+          <div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px">
+            <svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#E8B84B" stroke-width="4"></circle><circle cx="30" cy="30" r="9" fill="url(#gSeal)"></circle></svg>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#8B8AA3;letter-spacing:0.34em;margin-top:30px">CERTIFICATE OF CLOSURE</div>
+            <div style="font-family:'Satoshi';font-size:15px;color:#8B8AA3;margin-top:36px">This certifies that</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:52px;letter-spacing:-0.02em;color:#EDEBFF;margin-top:10px">{{ userName }}</div>
+            <div style="font-family:'Satoshi';font-size:15px;color:#8B8AA3;margin-top:26px">did open, pursue, and duly seal the path</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:600;font-style:italic;font-size:34px;letter-spacing:-0.015em;color:#E8B84B;margin-top:10px">Ship the MCP server</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#8B8AA3;margin-top:30px">7 milestones · 4 verified by examination · 23 days</div>
+            <div style="display:flex;gap:110px;margin-top:56px;align-items:flex-end">
+              <div style="text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#EDEBFF;padding-bottom:8px">2026-07-06</div><div style="width:190px;border-top:1px solid rgba(237,235,255,0.3);padding-top:8px;font-family:'Satoshi';font-size:12px;color:#8B8AA3">Date of seal</div></div>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-style:italic;font-weight:500;font-size:21px;color:#EDEBFF;padding-bottom:4px">Claude <span style="font-family:'JetBrains Mono',monospace;font-style:normal;font-size:12px;color:#A99BFF">⌁</span></div><div style="width:190px;border-top:1px solid rgba(237,235,255,0.3);padding-top:8px;font-family:'Satoshi';font-size:12px;color:#8B8AA3">Witnessed by</div></div>
+            </div>
+          </div>
+          <svg width="120" height="120" viewBox="0 0 96 96" style="position:absolute;right:64px;bottom:56px;transform:rotate(-8deg);filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5))">
+            <circle cx="48" cy="48" r="42" fill="url(#gSeal)"></circle>
+            <circle cx="48" cy="48" r="34" fill="none" stroke="rgba(122,86,20,0.55)" stroke-width="2"></circle>
+            <circle cx="48" cy="48" r="30" fill="none" stroke="rgba(255,240,200,0.5)" stroke-width="1.5"></circle>
+            <circle cx="48" cy="48" r="16" fill="none" stroke="rgba(74,50,8,0.7)" stroke-width="5" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 48 48)"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1l">
+      <div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a>6.10 Settings / MCP — allowed to look like a dev tool</div>
+      <div class="dv-card" data-screen-label="6.10 Settings" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#8B8AA3">Now</span><span style="color:#8B8AA3">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#EDEBFF;font-weight:700">Settings</span>
+          </div>
+        </div>
+        <div style="padding:44px 0 64px;max-width:680px;margin:0 auto">
+          <h1 style="margin:0;font-family:'Bricolage Grotesque';font-weight:700;font-size:32px;letter-spacing:-0.02em;color:#EDEBFF">Settings</h1>
+
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin:32px 0 10px">PROFILE</div>
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:12px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
+            <div><div style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Name on certificates</div><div style="font-family:'Satoshi';font-size:12.5px;color:#5A5970;margin-top:3px">Printed exactly as written</div></div>
+            <div style="background:#0E0F1A;border:1px solid rgba(237,235,255,0.12);border-radius:8px;padding:10px 16px;font-family:'Satoshi';font-size:14px;color:#EDEBFF;min-width:200px">{{ userName }}</div>
+          </div>
+
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin:28px 0 10px">APPEARANCE</div>
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:12px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between">
+            <div style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Theme</div>
+            <div style="display:flex;gap:4px;background:rgba(237,235,255,0.05);border:1px solid rgba(237,235,255,0.08);border-radius:9px;padding:3px">
+              <span style="font-family:'Satoshi';font-weight:700;font-size:13px;color:#EDEBFF;background:#7C5CFF;border-radius:6px;padding:7px 16px">Dark</span>
+              <span style="font-family:'Satoshi';font-size:13px;color:#8B8AA3;padding:7px 16px">Light</span>
+              <span style="font-family:'Satoshi';font-size:13px;color:#8B8AA3;padding:7px 16px">System</span>
+            </div>
+          </div>
+
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin:28px 0 10px">CONNECTED AGENTS</div>
+          <div style="background:#181A2A;border:1px solid rgba(237,235,255,0.08);border-radius:12px;overflow:hidden">
+            <div style="padding:18px 22px;border-bottom:1px solid rgba(237,235,255,0.06)">
+              <div style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">MCP endpoint</div>
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <div style="flex:1;background:#0E0F1A;border:1px solid rgba(237,235,255,0.12);border-radius:8px;padding:11px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#B9B8CC">https://closure.local/mcp/v1</div>
+                <button style="background:rgba(237,235,255,0.06);color:#EDEBFF;border:1px solid rgba(237,235,255,0.12);border-radius:8px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">copy</button>
+              </div>
+            </div>
+            <div style="padding:18px 22px;border-bottom:1px solid rgba(237,235,255,0.06)">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Access token</div>
+                <button style="background:rgba(124,92,255,0.12);color:#A99BFF;border:1px solid rgba(124,92,255,0.35);border-radius:8px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">generate new</button>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <div style="flex:1;background:#0E0F1A;border:1px solid rgba(237,235,255,0.12);border-radius:8px;padding:11px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#B9B8CC">clsr_sk_9f2e••••••••••••••••7a41</div>
+                <button style="background:rgba(237,235,255,0.06);color:#EDEBFF;border:1px solid rgba(237,235,255,0.12);border-radius:8px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">copy</button>
+              </div>
+            </div>
+            <div style="padding:18px 22px">
+              <div style="font-family:'Satoshi';font-size:14.5px;color:#EDEBFF;margin-bottom:12px">Recent agent activity</div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;font-size:12px">
+                <div style="display:flex;justify-content:space-between;gap:16px"><span style="color:#B9B8CC">⌁ Claude created <span style="color:#EDEBFF">Learn io_uring by building a file server</span></span><span style="color:#5A5970;flex:none">21:14</span></div>
+                <div style="display:flex;justify-content:space-between;gap:16px"><span style="color:#B9B8CC">⌁ Claude added 2 milestones to <span style="color:#EDEBFF">Read Attention Is All You Need</span></span><span style="color:#5A5970;flex:none">-1d</span></div>
+                <div style="display:flex;justify-content:space-between;gap:16px"><span style="color:#B9B8CC">⌁ Claude created <span style="color:#EDEBFF">Read Attention Is All You Need</span> · 3 paths total</span><span style="color:#5A5970;flex:none">-8d</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1m">
+      <div class="dv-olabel"><a class="dv-oid" href="#1m">1m</a>6.11 Empty state — slow rotating gradient ring</div>
+      <div class="dv-card" data-screen-label="6.11 Empty state" style="width:1200px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(237,235,255,0.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#EDEBFF;font-weight:700">Now</span><span style="color:#8B8AA3">Paths</span><span style="color:#8B8AA3">Vault</span><span style="color:#8B8AA3">Settings</span>
+          </div>
+        </div>
+        <div style="min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 0">
+          <svg width="160" height="160" viewBox="0 0 160 160" style="animation:spinSlow 14s linear infinite">
+            <circle cx="80" cy="80" r="68" fill="none" stroke="url(#gWarm)" stroke-width="9" stroke-linecap="round" stroke-dasharray="376 51.3" transform="rotate(-68 80 80)" opacity="0.85"></circle>
+          </svg>
+          <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:34px;letter-spacing:-0.02em;color:#EDEBFF;margin-top:40px">Nothing open. Suspicious.</div>
+          <div style="font-family:'Satoshi';font-size:15px;color:#8B8AA3;margin-top:14px;max-width:440px;text-align:center;line-height:1.6">Start a path here, or ask Claude to capture one mid-conversation — connected agents can file roadmaps straight into Closure.</div>
+          <button style="margin-top:30px;background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Satoshi';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 18px rgba(124,92,255,0.35)">New path</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="dv-turn" id="g5">
+  <div class="dv-thd"><a class="dv-tid" href="#g5">C</a><span class="dv-tname">Light-mode variants — 6.1 / 6.3 / 6.9</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1n">
+      <div class="dv-olabel"><a class="dv-oid" href="#1n">1n</a>6.1 Home — light (warm paper white)</div>
+      <div class="dv-card" data-screen-label="6.1 Home light" style="width:1200px;background:#FBFAF7;border-color:rgba(28,27,46,0.1)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(28,27,46,0.08)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarmL)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#1C1B2E;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#1C1B2E;font-weight:700">Now</span><span style="color:#6E6C85">Paths</span><span style="color:#6E6C85">Vault</span><span style="color:#6E6C85">Settings</span>
+          </div>
+        </div>
+        <div style="padding:56px 120px 72px;max-width:960px;margin:0 auto">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
+            <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:28px;letter-spacing:-0.02em;color:#1C1B2E">Evening, {{ userName }}.</div>
+            <div style="width:300px">
+              <div style="display:flex;gap:5px;align-items:flex-end;height:26px">
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(28,27,46,0.08)"></div>
+                <div style="flex:1;height:15px;border-radius:2px;background:rgba(106,75,238,0.4)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(28,27,46,0.08)"></div>
+                <div style="flex:1;height:18px;border-radius:2px;background:rgba(106,75,238,0.55)"></div>
+                <div style="flex:1;height:21px;border-radius:2px;background:rgba(122,72,225,0.65)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(28,27,46,0.08)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(28,27,46,0.08)"></div>
+                <div style="flex:1;height:16px;border-radius:2px;background:rgba(158,90,175,0.7)"></div>
+                <div style="flex:1;height:21px;border-radius:2px;background:rgba(196,104,120,0.75)"></div>
+                <div style="flex:1;height:9px;border-radius:2px;background:rgba(28,27,46,0.08)"></div>
+                <div style="flex:1;height:19px;border-radius:2px;background:rgba(224,124,80,0.85)"></div>
+                <div style="flex:1;height:23px;border-radius:2px;background:rgba(240,138,46,0.9)"></div>
+                <div style="flex:1;height:17px;border-radius:2px;background:#F08A2E"></div>
+                <div style="flex:1;height:26px;border-radius:2px;background:#F08A2E;box-shadow:0 0 8px rgba(240,138,46,0.45)"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6E6C85"><span>14d</span><span>today</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:36px;background:#FFFFFF;border:1px solid rgba(28,27,46,0.09);border-radius:18px;padding:40px 44px;box-shadow:0 12px 36px rgba(28,27,46,0.08)">
+            <div style="display:flex;align-items:center;gap:28px">
+              <svg width="48" height="48" viewBox="0 0 48 48" style="flex:none;filter:drop-shadow(0 0 10px rgba(106,75,238,0.25))"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(28,27,46,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarmL)" stroke-width="4" stroke-linecap="round" stroke-dasharray="63.2 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6C85">Ship the MCP server · milestone 5/7</div>
+                <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:40px;line-height:1.08;letter-spacing:-0.025em;color:#1C1B2E;margin-top:8px;text-wrap:balance">Write the tool schema for path capture</div>
+                <div style="font-family:'Satoshi';font-size:14px;color:#6E6C85;margin-top:10px">2 checklist items left · last touched 2h ago</div>
+              </div>
+              <button style="flex:none;background:#6A4BEE;color:#fff;border:none;border-radius:10px;padding:15px 30px;font-family:'Satoshi';font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 16px rgba(106,75,238,0.3)">Continue</button>
+            </div>
+          </div>
+
+          <div style="margin-top:48px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6E6C85;letter-spacing:0.08em;margin-bottom:16px">COOLING DOWN</div>
+            <div style="display:flex;gap:16px">
+              <div style="display:flex;align-items:center;gap:14px;background:#F4F2EC;border:1px solid rgba(28,27,46,0.06);border-radius:12px;padding:14px 18px;opacity:0.7">
+                <svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(28,27,46,0.07)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#6E6C85" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="18.4 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:14px;color:#4B4963">Migrate blog to Astro</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;margin-top:3px">1/6 · 12d cold</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;background:#F4F2EC;border:1px solid rgba(28,27,46,0.06);border-radius:12px;padding:14px 18px;opacity:0.8">
+                <svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(28,27,46,0.07)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#6E6C85" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round" stroke-dasharray="36.9 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:14px;color:#4B4963">Learn Rust ownership deeply</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;margin-top:3px">3/9 · 9d cold</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;background:#F4F2EC;border:1px solid rgba(28,27,46,0.06);border-radius:12px;padding:14px 18px;opacity:0.9">
+                <svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(28,27,46,0.07)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#84789E" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" stroke-dasharray="69.1 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:14px;color:#4B4963">Set up home lab backups</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;margin-top:3px">5/8 · 7d cold</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1o">
+      <div class="dv-olabel"><a class="dv-oid" href="#1o">1o</a>6.3 Path detail — light</div>
+      <div class="dv-card" data-screen-label="6.3 Path detail light" style="width:1200px;background:#FBFAF7;border-color:rgba(28,27,46,0.1)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(28,27,46,0.08)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarmL)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+            <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#1C1B2E;letter-spacing:-0.02em">Closure</span>
+          </div>
+          <div style="display:flex;gap:28px;font-family:'Satoshi';font-size:14px;align-items:center">
+            <span style="color:#6E6C85">Now</span><span style="color:#1C1B2E;font-weight:700">Paths</span><span style="color:#6E6C85">Vault</span><span style="color:#6E6C85">Settings</span>
+          </div>
+        </div>
+        <div style="padding:48px 120px 64px;max-width:960px;margin:0 auto">
+          <div style="display:flex;gap:36px;align-items:center">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="flex:none;filter:drop-shadow(0 0 12px rgba(106,75,238,0.2))">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(28,27,46,0.09)" stroke-width="8" stroke-linecap="round" stroke-dasharray="287.5 39.2" transform="rotate(-68 60 60)"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#gWarmL)" stroke-width="8" stroke-linecap="round" stroke-dasharray="123.2 400" transform="rotate(-68 60 60)"></circle>
+              <text x="60" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="17" fill="#1C1B2E">3/7</text>
+            </svg>
+            <div style="flex:1;min-width:0">
+              <h1 style="margin:0;font-family:'Bricolage Grotesque';font-weight:700;font-size:40px;letter-spacing:-0.025em;color:#1C1B2E">Read Attention Is All You Need</h1>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap">
+                <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6A4BEE;background:rgba(106,75,238,0.08);border:1px solid rgba(106,75,238,0.3);border-radius:7px;padding:5px 10px">⌁ created by Claude · 2026-06-28</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6C85">created 2026-06-28 · last touched 1d ago · 3 sealed · 2 verified</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:44px;position:relative;padding-left:56px">
+            <div style="position:absolute;left:19px;top:14px;width:3px;height:130px;border-radius:2px;background:linear-gradient(180deg,#6A4BEE,#C4738A,#F08A2E)"></div>
+            <div style="position:absolute;left:19px;top:144px;width:3px;bottom:14px;border-radius:2px;background:rgba(28,27,46,0.09)"></div>
+
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#FBFAF7;border:2.5px solid #6A4BEE;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6A4BEE">1</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#1C1B2E">Read abstract and intro</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#2FB183;background:rgba(47,177,131,0.08);border:1px solid rgba(47,177,131,0.35);border-radius:6px;padding:3px 9px"><svg width="11" height="12" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#2FB183" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#2FB183" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>verified</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#FBFAF7;border:2.5px solid #A05FBF;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#A05FBF">2</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#1C1B2E">Scaled dot-product attention</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#2FB183;border:1px solid rgba(47,177,131,0.3);border-radius:6px;padding:3px 9px"><svg width="10" height="8" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#2FB183" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>checked</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#FBFAF7;border:2.5px solid #F08A2E;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#D97C28">3</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#1C1B2E">Multi-head attention</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#2FB183;background:rgba(47,177,131,0.08);border:1px solid rgba(47,177,131,0.35);border-radius:6px;padding:3px 9px"><svg width="11" height="12" viewBox="0 0 12 13"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#2FB183" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#2FB183" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>verified</span>
+            </div>
+
+            <div style="position:relative;background:#FFFFFF;border:1px solid rgba(28,27,46,0.1);border-radius:14px;padding:20px 24px;margin-bottom:6px;box-shadow:0 6px 20px rgba(28,27,46,0.06)">
+              <span style="position:absolute;left:-47px;top:20px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;border:2.5px solid rgba(28,27,46,0.25);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#4B4963">4</span>
+              <div style="display:flex;align-items:center;gap:14px">
+                <span style="flex:1;font-family:'Bricolage Grotesque';font-weight:600;font-size:20px;color:#1C1B2E">Positional encodings</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;border:1px solid rgba(28,27,46,0.14);border-radius:6px;padding:3px 9px">open</span>
+              </div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:11px"><span style="width:16px;height:16px;border-radius:4px;background:#2FB183;display:inline-flex;align-items:center;justify-content:center"><svg width="9" height="7" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-family:'Satoshi';font-size:14px;color:#6E6C85;text-decoration:line-through">Sketch sinusoid intuition</span></div>
+                <div style="display:flex;align-items:center;gap:11px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(28,27,46,0.25)"></span><span style="font-family:'Satoshi';font-size:14px;color:#1C1B2E">Compare with learned embeddings</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
+                <span style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#1C1B2E;background:rgba(28,27,46,0.04);border:1px solid rgba(28,27,46,0.1);border-radius:7px;padding:5px 10px"><svg width="10" height="12" viewBox="0 0 12 14"><path d="M1 1 h7 l3 3 v9 h-10 z" fill="none" stroke="#6E6C85" stroke-width="1.2"></path></svg>pe-notes.md</span>
+                <span style="font-family:'Satoshi';font-size:13px;color:#6E6C85;font-style:italic">"The sinusoids let the model attend by relative offset…"</span>
+              </div>
+            </div>
+
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px;opacity:0.75">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#FBFAF7;border:2.5px solid rgba(28,27,46,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6E6C85">5</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#4B4963">Training regime and results</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;border:1px solid rgba(28,27,46,0.12);border-radius:6px;padding:3px 9px">open</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:6px;opacity:0.75">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#FBFAF7;border:2.5px solid rgba(28,27,46,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6E6C85">6</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#4B4963">Reproduce figure 1 from scratch</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;border:1px solid rgba(28,27,46,0.12);border-radius:6px;padding:3px 9px">open</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;opacity:0.75">
+              <span style="position:absolute;left:-47px;width:22px;height:22px;border-radius:50%;background:#FBFAF7;border:2.5px solid rgba(28,27,46,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#6E6C85">7</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:15.5px;color:#4B4963">Write a one-page summary note</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6E6C85;border:1px solid rgba(28,27,46,0.12);border-radius:6px;padding:3px 9px">open</span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid rgba(28,27,46,0.07)">
+            <span style="font-family:'Satoshi';font-size:13px;color:#9B99AE">Abandoning is allowed. Sealed later is better than open forever.</span>
+            <span style="font-family:'Satoshi';font-size:13.5px;color:#6E6C85;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Abandon path</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1p">
+      <div class="dv-olabel"><a class="dv-oid" href="#1p">1p</a>6.9 Certificate — paper-light variant</div>
+      <div class="dv-card" data-screen-label="6.9 Certificate light" style="width:1123px;background:#FBFAF7;border-color:rgba(28,27,46,0.12)">
+        <div style="position:relative;width:1123px;height:794px;background:#FBFAF7;overflow:hidden">
+          <svg width="820" height="820" viewBox="0 0 280 280" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0.06">
+            <circle cx="140" cy="140" r="124" fill="none" stroke="#D9A63A" stroke-width="14"></circle>
+            <circle cx="140" cy="140" r="40" fill="#D9A63A"></circle>
+          </svg>
+          <div style="position:absolute;inset:26px;border:1.5px solid rgba(217,166,58,0.6)"></div>
+          <div style="position:absolute;inset:34px;border:1px solid rgba(217,166,58,0.3)"></div>
+          <div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px">
+            <svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#D9A63A" stroke-width="4"></circle><circle cx="30" cy="30" r="9" fill="url(#gSeal)"></circle></svg>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#6E6C85;letter-spacing:0.34em;margin-top:30px">CERTIFICATE OF CLOSURE</div>
+            <div style="font-family:'Satoshi';font-size:15px;color:#6E6C85;margin-top:36px">This certifies that</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:52px;letter-spacing:-0.02em;color:#1C1B2E;margin-top:10px">{{ userName }}</div>
+            <div style="font-family:'Satoshi';font-size:15px;color:#6E6C85;margin-top:26px">did open, pursue, and duly seal the path</div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:600;font-style:italic;font-size:34px;letter-spacing:-0.015em;color:#B4832A;margin-top:10px">Ship the MCP server</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#6E6C85;margin-top:30px">7 milestones · 4 verified by examination · 23 days</div>
+            <div style="display:flex;gap:110px;margin-top:56px;align-items:flex-end">
+              <div style="text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#1C1B2E;padding-bottom:8px">2026-07-06</div><div style="width:190px;border-top:1px solid rgba(28,27,46,0.3);padding-top:8px;font-family:'Satoshi';font-size:12px;color:#6E6C85">Date of seal</div></div>
+              <div style="text-align:center"><div style="font-family:'Bricolage Grotesque';font-style:italic;font-weight:500;font-size:21px;color:#1C1B2E;padding-bottom:4px">Claude <span style="font-family:'JetBrains Mono',monospace;font-style:normal;font-size:12px;color:#6A4BEE">⌁</span></div><div style="width:190px;border-top:1px solid rgba(28,27,46,0.3);padding-top:8px;font-family:'Satoshi';font-size:12px;color:#6E6C85">Witnessed by</div></div>
+            </div>
+          </div>
+          <svg width="120" height="120" viewBox="0 0 96 96" style="position:absolute;right:64px;bottom:56px;transform:rotate(-8deg);filter:drop-shadow(0 8px 16px rgba(28,27,46,0.25))">
+            <circle cx="48" cy="48" r="42" fill="url(#gSeal)"></circle>
+            <circle cx="48" cy="48" r="34" fill="none" stroke="rgba(122,86,20,0.55)" stroke-width="2"></circle>
+            <circle cx="48" cy="48" r="30" fill="none" stroke="rgba(255,240,200,0.5)" stroke-width="1.5"></circle>
+            <circle cx="48" cy="48" r="16" fill="none" stroke="rgba(74,50,8,0.7)" stroke-width="5" stroke-linecap="round" stroke-dasharray="88.5 12.1" transform="rotate(-68 48 48)"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="dv-turn" id="g6">
+  <div class="dv-thd"><a class="dv-tid" href="#g6">D</a><span class="dv-tname">Mobile — 390px, one-handed</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1q">
+      <div class="dv-olabel"><a class="dv-oid" href="#1q">1q</a>6.1 Home — mobile</div>
+      <div class="dv-card" data-screen-label="6.1 Home mobile" style="width:390px">
+        <div style="display:flex;flex-direction:column;min-height:800px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.2 6.1" transform="rotate(-68 10 10)"></circle></svg>
+              <span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;color:#EDEBFF;letter-spacing:-0.02em">Closure</span>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">21:14</span>
+          </div>
+          <div style="padding:24px 20px 0">
+            <div style="font-family:'Bricolage Grotesque';font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#EDEBFF">Evening, {{ userName }}.</div>
+            <div style="margin-top:14px">
+              <div style="display:flex;gap:4px;align-items:flex-end;height:22px">
+                <div style="flex:1;height:8px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:13px;border-radius:2px;background:rgba(124,92,255,0.45)"></div>
+                <div style="flex:1;height:8px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:15px;border-radius:2px;background:rgba(124,92,255,0.6)"></div>
+                <div style="flex:1;height:18px;border-radius:2px;background:rgba(138,88,235,0.7)"></div>
+                <div style="flex:1;height:8px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:8px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:14px;border-radius:2px;background:rgba(168,104,190,0.75)"></div>
+                <div style="flex:1;height:18px;border-radius:2px;background:rgba(198,120,140,0.8)"></div>
+                <div style="flex:1;height:8px;border-radius:2px;background:rgba(237,235,255,0.07)"></div>
+                <div style="flex:1;height:16px;border-radius:2px;background:rgba(228,136,100,0.85)"></div>
+                <div style="flex:1;height:19px;border-radius:2px;background:rgba(255,148,74,0.9)"></div>
+                <div style="flex:1;height:14px;border-radius:2px;background:#FF9E45"></div>
+                <div style="flex:1;height:22px;border-radius:2px;background:#FF9E45;box-shadow:0 0 8px rgba(255,158,69,0.5)"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#8B8AA3"><span>14d</span><span>today</span></div>
+            </div>
+          </div>
+
+          <div style="margin:20px 16px 0;background:#181A2A;border:1px solid rgba(237,235,255,0.09);border-radius:16px;padding:24px 22px;box-shadow:0 10px 30px rgba(0,0,0,0.35)">
+            <div style="display:flex;align-items:center;gap:14px">
+              <svg width="44" height="44" viewBox="0 0 48 48" style="flex:none;filter:drop-shadow(0 0 8px rgba(124,92,255,0.35))"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="url(#gWarm)" stroke-width="4" stroke-linecap="round" stroke-dasharray="63.2 200" transform="rotate(-68 24 24)"></circle></svg>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;line-height:1.5">Ship the MCP server<br>milestone 5/7</div>
+            </div>
+            <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:27px;line-height:1.14;letter-spacing:-0.02em;color:#EDEBFF;margin-top:16px;text-wrap:balance">Write the tool schema for path capture</div>
+            <div style="font-family:'Satoshi';font-size:13px;color:#8B8AA3;margin-top:8px">2 checklist items left · last touched 2h ago</div>
+            <button style="width:100%;margin-top:20px;background:#7C5CFF;color:#fff;border:none;border-radius:12px;padding:16px 0;font-family:'Satoshi';font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 16px rgba(124,92,255,0.35)">Continue</button>
+          </div>
+
+          <div style="padding:28px 0 0 20px;flex:1">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3;letter-spacing:0.08em;margin-bottom:12px">COOLING DOWN</div>
+            <div style="display:flex;gap:12px;overflow:hidden">
+              <div style="flex:none;display:flex;align-items:center;gap:11px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:12px;padding:12px 15px;opacity:0.65">
+                <svg width="32" height="32" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="18.4 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:13px;color:#B9B8CC;white-space:nowrap">Migrate blog to Astro</div><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8B8AA3;margin-top:2px">1/6 · 12d</div></div>
+              </div>
+              <div style="flex:none;display:flex;align-items:center;gap:11px;background:#15161f;border:1px solid rgba(237,235,255,0.05);border-radius:12px;padding:12px 15px;opacity:0.75">
+                <svg width="32" height="32" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(237,235,255,0.06)" stroke-width="4" stroke-linecap="round" stroke-dasharray="110.6 15.1" transform="rotate(-68 24 24)"></circle><circle cx="24" cy="24" r="20" fill="none" stroke="#8B8AA3" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round" stroke-dasharray="36.9 200" transform="rotate(-68 24 24)"></circle></svg>
+                <div><div style="font-family:'Satoshi';font-weight:500;font-size:13px;color:#B9B8CC;white-space:nowrap">Learn Rust ownership</div><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8B8AA3;margin-top:2px">3/9 · 9d</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-around;align-items:center;padding:14px 0 26px;border-top:1px solid rgba(237,235,255,0.07);margin-top:24px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;padding:4px 0"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="url(#gWarm)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="38.7 5.3" transform="rotate(-68 10 10)"></circle></svg><span style="font-family:'Satoshi';font-weight:700;font-size:10.5px;color:#EDEBFF">Now</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;padding:4px 0"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 16 C4 10 8 9 10 6 C12 9 16 10 16 16" fill="none" stroke="#8B8AA3" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-family:'Satoshi';font-size:10.5px;color:#8B8AA3">Paths</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;padding:4px 0"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#8B8AA3" stroke-width="1.6"></circle><circle cx="10" cy="10" r="2.6" fill="#8B8AA3"></circle></svg><span style="font-family:'Satoshi';font-size:10.5px;color:#8B8AA3">Vault</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;padding:4px 0"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.8" fill="none" stroke="#8B8AA3" stroke-width="1.6"></circle><path d="M10 2.5 V5 M10 15 V17.5 M2.5 10 H5 M15 10 H17.5 M4.7 4.7 L6.5 6.5 M13.5 13.5 L15.3 15.3 M15.3 4.7 L13.5 6.5 M6.5 13.5 L4.7 15.3" stroke="#8B8AA3" stroke-width="1.4" stroke-linecap="round"></path></svg><span style="font-family:'Satoshi';font-size:10.5px;color:#8B8AA3">Settings</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1r">
+      <div class="dv-olabel"><a class="dv-oid" href="#1r">1r</a>6.3 Path detail — mobile, edge-anchored timeline</div>
+      <div class="dv-card" data-screen-label="6.3 Path detail mobile" style="width:390px">
+        <div style="display:flex;flex-direction:column;min-height:800px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px">
+            <span style="display:inline-flex;align-items:center;gap:7px;font-family:'Satoshi';font-size:14px;color:#8B8AA3"><svg width="8" height="13" viewBox="0 0 8 13"><path d="M6.5 1 L1.5 6.5 L6.5 12" fill="none" stroke="#8B8AA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Paths</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">3/7</span>
+          </div>
+          <div style="padding:8px 20px 0;display:flex;gap:18px;align-items:center">
+            <svg width="72" height="72" viewBox="0 0 120 120" style="flex:none;filter:drop-shadow(0 0 10px rgba(124,92,255,0.3))">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(237,235,255,0.09)" stroke-width="9" stroke-linecap="round" stroke-dasharray="287.5 39.2" transform="rotate(-68 60 60)"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#gWarm)" stroke-width="9" stroke-linecap="round" stroke-dasharray="123.2 400" transform="rotate(-68 60 60)"></circle>
+            </svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:24px;line-height:1.15;letter-spacing:-0.02em;color:#EDEBFF;text-wrap:balance">Read Attention Is All You Need</div>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#A99BFF;background:rgba(124,92,255,0.1);border:1px solid rgba(124,92,255,0.3);border-radius:6px;padding:3px 8px;margin-top:8px">⌁ created by Claude</span>
+            </div>
+          </div>
+          <div style="padding:6px 20px 0;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8B8AA3">last touched 1d ago · 3 sealed · 2 verified</div>
+
+          <div style="margin-top:22px;position:relative;padding-left:44px;padding-right:16px;flex:1">
+            <div style="position:absolute;left:15px;top:16px;width:3px;height:150px;border-radius:2px;background:linear-gradient(180deg,#7C5CFF,#C77E8E,#FF9E45)"></div>
+            <div style="position:absolute;left:15px;top:166px;width:3px;bottom:16px;border-radius:2px;background:rgba(237,235,255,0.08)"></div>
+
+            <div style="position:relative;display:flex;align-items:center;gap:10px;padding:15px 4px 15px 8px">
+              <span style="position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2.5px solid #7C5CFF;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#A99BFF">1</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Read abstract and intro</span>
+              <svg width="15" height="16" viewBox="0 0 12 13" style="flex:none"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:10px;padding:15px 4px 15px 8px">
+              <span style="position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2.5px solid #A570C8;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#C9A8E0">2</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Scaled dot-product attention</span>
+              <svg width="14" height="11" viewBox="0 0 11 9" style="flex:none"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#5BD8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:10px;padding:15px 4px 15px 8px">
+              <span style="position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2.5px solid #FF9E45;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#FFC08A">3</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#EDEBFF">Multi-head attention</span>
+              <svg width="15" height="16" viewBox="0 0 12 13" style="flex:none"><path d="M6 0.5 L11 2.5 V6.5 C11 9.5 8.8 11.6 6 12.5 C3.2 11.6 1 9.5 1 6.5 V2.5 Z" fill="none" stroke="#5BD8A6" stroke-width="1.2"></path><path d="M3.8 6.4 L5.4 8 L8.4 4.8" fill="none" stroke="#5BD8A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+
+            <div style="position:relative;background:#181A2A;border:1px solid rgba(237,235,255,0.1);border-radius:14px;padding:16px 18px;margin:4px 0">
+              <span style="position:absolute;left:-38px;top:18px;width:20px;height:20px;border-radius:50%;background:#181A2A;border:2.5px solid rgba(237,235,255,0.25);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#B9B8CC">4</span>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="flex:1;font-family:'Bricolage Grotesque';font-weight:600;font-size:17px;color:#EDEBFF">Positional encodings</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8B8AA3;border:1px solid rgba(237,235,255,0.12);border-radius:6px;padding:3px 8px">open</span>
+              </div>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:2px">
+                <div style="display:flex;align-items:center;gap:11px;min-height:44px"><span style="width:20px;height:20px;border-radius:6px;background:#5BD8A6;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="10" height="8" viewBox="0 0 11 9"><path d="M1 4.5 L4 7.5 L10 1" fill="none" stroke="#0E0F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-family:'Satoshi';font-size:14px;color:#8B8AA3;text-decoration:line-through">Sketch sinusoid intuition</span></div>
+                <div style="display:flex;align-items:center;gap:11px;min-height:44px"><span style="width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(237,235,255,0.25);flex:none"></span><span style="font-family:'Satoshi';font-size:14px;color:#EDEBFF">Compare with learned embeddings</span></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:12px">
+                <button style="flex:1;background:rgba(237,235,255,0.06);color:#EDEBFF;border:1px solid rgba(237,235,255,0.14);border-radius:10px;padding:13px 0;font-family:'Satoshi';font-weight:700;font-size:13.5px;cursor:pointer">Mark complete</button>
+                <button style="flex:1;background:#7C5CFF;color:#fff;border:none;border-radius:10px;padding:13px 0;font-family:'Satoshi';font-weight:700;font-size:13.5px;cursor:pointer">Verify with AI</button>
+              </div>
+            </div>
+
+            <div style="position:relative;display:flex;align-items:center;gap:10px;padding:15px 4px 15px 8px;opacity:0.7">
+              <span style="position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2.5px solid rgba(237,235,255,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">5</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#B9B8CC">Training regime and results</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:10px;padding:15px 4px 15px 8px;opacity:0.7">
+              <span style="position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2.5px solid rgba(237,235,255,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">6</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#B9B8CC">Reproduce figure 1 from scratch</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;gap:10px;padding:15px 4px 15px 8px;opacity:0.7">
+              <span style="position:absolute;left:-38px;width:20px;height:20px;border-radius:50%;background:#0E0F1A;border:2.5px solid rgba(237,235,255,0.15);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:#8B8AA3">7</span>
+              <span style="flex:1;font-family:'Satoshi';font-size:14.5px;color:#B9B8CC">Write a one-page summary note</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;userName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Alex Reyes&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Certificate&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { userName: this.props.userName ?? "Alex Reyes" };
+  }
+}
+</script>
+</body>
+</html>
