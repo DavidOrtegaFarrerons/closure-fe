@@ -1,0 +1,60 @@
+:root,
+:root[data-theme="dark"] {
+  --ink: #0e0f1a;
+  --surface: #181a2a;
+  --surface-quiet: #15161f;
+  --surface-cold: #171827;
+  --text: #edebff;
+  --text-dim: #b9b8cc;
+  --text-dimmer: #d4d2e8;
+  --muted: #8b8aa3;
+  --muted-quiet: #5a5970;
+  --violet: #7c5cff;
+  --violet-soft: #a99bff;
+  --ember: #ff9e45;
+  --seal: #e8b84b;
+  --mint: #5bd8a6;
+  --alert: #ff6b6b;
+  --border: rgba(237, 235, 255, 0.09);
+  --border-soft: rgba(237, 235, 255, 0.06);
+  --border-strong: rgba(237, 235, 255, 0.14);
+  --grad-warm: linear-gradient(90deg, #7c5cff, #ff9e45);
+  --grad-warm-diag: linear-gradient(135deg, #7c5cff, #ff9e45);
+  --grad-seal: radial-gradient(circle at 35% 30%, #f6d98a 0%, #e8b84b 55%, #b7872c 100%);
+  --grad-seal-btn: linear-gradient(140deg, #f6d98a, #e8b84b 55%, #c9973b);
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root[data-theme="light"] {
+  --ink: #fbfaf7;
+  --surface: #ffffff;
+  --surface-quiet: #f5f3ee;
+  --surface-cold: #f2f0ea;
+  --text: #1c1b2e;
+  --text-dim: #423f5c;
+  --text-dimmer: #322f4a;
+  --muted: #6e6c85;
+  --muted-quiet: #9694a8;
+  --violet: #6a4bee;
+  --violet-soft: #6a4bee;
+  --ember: #f08a2e;
+  --seal: #d9a63a;
+  --mint: #2fb183;
+  --alert: #e25555;
+  --border: rgba(28, 27, 46, 0.1);
+  --border-soft: rgba(28, 27, 46, 0.06);
+  --border-strong: rgba(28, 27, 46, 0.16);
+  --grad-warm: linear-gradient(90deg, #6a4bee, #f08a2e);
+  --grad-warm-diag: linear-gradient(135deg, #6a4bee, #f08a2e);
+  --grad-seal: radial-gradient(circle at 35% 30%, #f6d98a 0%, #d9a63a 55%, #a97a28 100%);
+  --grad-seal-btn: linear-gradient(140deg, #f6d98a, #d9a63a 55%, #a97a28);
+  --shadow-card: 0 8px 28px rgba(28, 27, 46, 0.08);
+  --shadow-pop: 0 6px 18px rgba(28, 27, 46, 0.14);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

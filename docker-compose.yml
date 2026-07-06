@@ -1,0 +1,40 @@
+name: closure
+
+services:
+  # Vite dev server with HMR. Source is bind-mounted so edits reload live.
+  # Usage: docker compose up dev   (or: make dev)
+  dev:
+    profiles: ["dev"]
+    build:
+      context: ./app
+      target: dev
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_MODE: ${VITE_API_MODE:-mock}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    volumes:
+      - ./app:/app
+      # keep the image's node_modules; don't shadow it with the host dir
+      - /app/node_modules
+
+  # Production bundle served by nginx (SPA fallback + /api proxy to `backend`).
+  # Usage: docker compose up --build prod   (or: make prod)
+  prod:
+    profiles: ["prod"]
+    build:
+      context: ./app
+      target: prod
+      args:
+        VITE_API_MODE: ${VITE_API_MODE:-mock}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    ports:
+      - "8080:80"
+
+  # Placeholder for the real backend once it exists (see docs/API_SPEC.md).
+  # nginx in the prod image proxies /api/ to http://backend:8080.
+  # backend:
+  #   profiles: ["prod"]
+  #   build: ./backend
+  #   expose:
+  #     - "8080"
