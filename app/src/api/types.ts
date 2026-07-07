@@ -20,7 +20,26 @@ export interface CreatePathInput {
   milestones: { title: string }[];
 }
 
+export interface AuthCredentials {
+  email: string;
+  password: string;
+}
+
+export interface RegisterInput extends AuthCredentials {
+  name: string;
+}
+
+export interface Session {
+  token: string;
+  profile: Profile;
+}
+
 export interface ApiClient {
+  register(input: RegisterInput): Promise<Session>;
+  login(input: AuthCredentials): Promise<Session>;
+  logout(): Promise<void>;
+  getSession(): Promise<Session | null>;
+
   getProfile(): Promise<Profile>;
   updateProfile(patch: Partial<Profile>): Promise<Profile>;
 

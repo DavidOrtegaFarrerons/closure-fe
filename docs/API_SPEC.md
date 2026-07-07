@@ -5,11 +5,13 @@ This is the contract the real backend must implement so the frontend (`app/`) ca
 (`app/src/api/mockApi.ts`) is the reference behavior — when in doubt about a status code or edge
 case, that file is the source of truth for what the UI expects.
 
-Single-user product: there is no login/session model. The web UI talks to the backend
-unauthenticated (assume it's only reachable by its one owner, e.g. behind a private network or a
-reverse-proxy auth layer you control). The **MCP-facing endpoints** (`/mcp/*` write paths, i.e. the
-ones an AI agent calls, not the ones the web Settings page calls to read its own token) are the
-only ones that require the bearer token described in [Auth](#auth).
+Accounts are real now: a visitor registers via `POST /auth/register` or signs in via
+`POST /auth/login`, either of which returns a session token. The frontend stores that token and
+sends it back as `Authorization: Bearer <token>` on every subsequent request (see
+[Auth](#auth)). Aside from `POST /auth/register` and `POST /auth/login` themselves, every
+endpoint below expects a valid session bearer token and should reject requests without one with
+`401` — the frontend's `AuthContext` (`app/src/context/AuthContext.tsx`) treats any `401` from
+`GET /auth/session` as "logged out" and redirects to `/login`.
 
 ## Conventions
 
@@ -26,15 +28,32 @@ only ones that require the bearer token described in [Auth](#auth).
 
 ## Auth
 
-MCP write endpoints (the ones an agent calls to file paths — see [MCP](#mcp)) require:
+Two independent bearer tokens exist in this system — don't conflate them:
 
-```
-Authorization: Bearer <token>
-```
+- **Session token** — returned by `POST /auth/register` / `POST /auth/login`. Sent as
+  `Authorization: Bearer <session token>` on every request except those two endpoints. Identifies
+  which account's data (`Profile`, `Path[]`, etc.) a request reads/writes.
+- **MCP token** — the long-lived token generated via `POST /mcp/token` and shown (masked) in
+  Settings. Only gates `POST /mcp/paths` (see [MCP](#mcp)), the one endpoint an external AI agent
+  calls directly mid-conversation. Unrelated to the session token above; an agent never sees a
+  user's session token.
 
-The token is the one generated via `POST /mcp/token` and shown (masked) in Settings. Requests
-without a valid token get `401`. The web UI's own calls (`GET /mcp/settings`, `GET /mcp/log`,
-`POST /mcp/token`) are not gated behind this token — they're first-party.
+### `POST /auth/register`
+Body: `{ "name": "string", "email": "string", "password": "string" }`. Creates a new account and
+its `Profile` (`appearance` defaults to `"system"`). `409` if the email is already registered.
+Returns `201` with a `Session` (see [Data model](#data-model)).
+
+### `POST /auth/login`
+Body: `{ "email": "string", "password": "string" }`. `401` on unknown email or wrong password.
+Returns `200` with a `Session`, same shape as register.
+
+### `POST /auth/logout`
+Invalidates the current session token server-side (best-effort; the frontend clears its stored
+token regardless of the response). `204`.
+
+### `GET /auth/session`
+Validates the `Authorization` bearer token and returns the current `Session`. `401` if the token
+is missing, invalid, or expired — the frontend treats that as logged out.
 
 ---
 
@@ -97,7 +116,13 @@ interface Draft {
 
 interface Profile {
   name: string;                          // printed on certificates
+  email: string;                         // account identifier, used to log in
   appearance: "dark" | "light" | "system"; // UI-only; safe to store and echo back
+}
+
+interface Session {
+  token: string;   // session bearer token; frontend stores this client-side only
+  profile: Profile;
 }
 
 interface McpSettings {
@@ -119,7 +144,7 @@ interface McpLogEntry {
 ## Profile
 
 ### `GET /profile`
-Returns the current `Profile`. There is exactly one profile (single-user app) — no ID needed.
+Returns the `Profile` for the account identified by the session bearer token — no ID needed.
 
 ### `PATCH /profile`
 Body: `Partial<Profile>` (e.g. `{ "name": "Alex Reyes" }` or `{ "appearance": "dark" }`).
@@ -340,34 +365,38 @@ Discards the draft without creating a path. `204`.
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| GET | `/profile` | — | fetch profile |
-| PATCH | `/profile` | — | update name/appearance |
-| GET | `/paths` | — | list paths (optional `?status=`) |
-| GET | `/paths/:id` | — | get one path |
-| POST | `/paths` | — | create manual path |
-| POST | `/paths/:id/seal` | — | seal a fully-complete path |
-| POST | `/paths/:id/abandon` | — | abandon an open path |
-| GET | `/home` | — | Home screen data |
-| GET | `/vault` | — | sealed + abandoned paths |
-| POST | `/paths/:pathId/milestones` | — | add milestone |
-| PATCH | `/milestones/:id` | — | edit/reorder milestone |
-| DELETE | `/milestones/:id` | — | remove milestone |
-| POST | `/milestones/:id/complete` | — | mark checked |
-| POST | `/milestones/:milestoneId/checklist` | — | add checklist item |
-| PATCH | `/checklist/:id` | — | edit/toggle checklist item |
-| DELETE | `/checklist/:id` | — | remove checklist item |
-| POST | `/milestones/:milestoneId/attachments` | — | add attachment |
-| DELETE | `/attachments/:id` | — | remove attachment |
-| POST | `/milestones/:milestoneId/quiz/start` | — | begin quiz session |
-| POST | `/quiz/:sessionId/answer` | — | submit an answer |
-| GET | `/paths/:id/certificate` | — | certificate data |
-| GET | `/mcp/settings` | — | endpoint URL + masked token |
-| POST | `/mcp/token` | — | rotate token (returns raw once) |
-| GET | `/mcp/log` | — | recent agent activity |
-| POST | `/mcp/paths` | **Bearer** | agent files a new draft |
-| GET | `/drafts` | — | pending drafts |
-| POST | `/drafts/:draftId/confirm` | — | user confirms draft → real path |
-| DELETE | `/drafts/:draftId` | — | discard draft |
+| POST | `/auth/register` | — | create an account, returns session |
+| POST | `/auth/login` | — | sign in, returns session |
+| POST | `/auth/logout` | **Bearer (session)** | invalidate session token |
+| GET | `/auth/session` | **Bearer (session)** | validate token, return session |
+| GET | `/profile` | **Bearer (session)** | fetch profile |
+| PATCH | `/profile` | **Bearer (session)** | update name/appearance |
+| GET | `/paths` | **Bearer (session)** | list paths (optional `?status=`) |
+| GET | `/paths/:id` | **Bearer (session)** | get one path |
+| POST | `/paths` | **Bearer (session)** | create manual path |
+| POST | `/paths/:id/seal` | **Bearer (session)** | seal a fully-complete path |
+| POST | `/paths/:id/abandon` | **Bearer (session)** | abandon an open path |
+| GET | `/home` | **Bearer (session)** | Home screen data |
+| GET | `/vault` | **Bearer (session)** | sealed + abandoned paths |
+| POST | `/paths/:pathId/milestones` | **Bearer (session)** | add milestone |
+| PATCH | `/milestones/:id` | **Bearer (session)** | edit/reorder milestone |
+| DELETE | `/milestones/:id` | **Bearer (session)** | remove milestone |
+| POST | `/milestones/:id/complete` | **Bearer (session)** | mark checked |
+| POST | `/milestones/:milestoneId/checklist` | **Bearer (session)** | add checklist item |
+| PATCH | `/checklist/:id` | **Bearer (session)** | edit/toggle checklist item |
+| DELETE | `/checklist/:id` | **Bearer (session)** | remove checklist item |
+| POST | `/milestones/:milestoneId/attachments` | **Bearer (session)** | add attachment |
+| DELETE | `/attachments/:id` | **Bearer (session)** | remove attachment |
+| POST | `/milestones/:milestoneId/quiz/start` | **Bearer (session)** | begin quiz session |
+| POST | `/quiz/:sessionId/answer` | **Bearer (session)** | submit an answer |
+| GET | `/paths/:id/certificate` | **Bearer (session)** | certificate data |
+| GET | `/mcp/settings` | **Bearer (session)** | endpoint URL + masked token |
+| POST | `/mcp/token` | **Bearer (session)** | rotate token (returns raw once) |
+| GET | `/mcp/log` | **Bearer (session)** | recent agent activity |
+| POST | `/mcp/paths` | **Bearer (MCP)** | agent files a new draft |
+| GET | `/drafts` | **Bearer (session)** | pending drafts |
+| POST | `/drafts/:draftId/confirm` | **Bearer (session)** | user confirms draft → real path |
+| DELETE | `/drafts/:draftId` | **Bearer (session)** | discard draft |
 
 ## Wiring it up
 
