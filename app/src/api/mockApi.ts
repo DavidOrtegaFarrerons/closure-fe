@@ -18,11 +18,13 @@ import type {
   QuizSession,
 } from "../types";
 import { daysCold, milestoneCounts } from "../types";
-import type { ApiClient, CreatePathInput } from "./types";
+import type { ApiClient, AuthCredentials, CreatePathInput, RegisterInput, Session } from "./types";
+import { clearToken, getToken, setToken } from "./authToken";
 
 const DAY = 86400000;
 let uid = 1000;
 const genId = (prefix: string) => `${prefix}_${(uid++).toString(36)}`;
+const genToken = () => `clsr_sess_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
 
 const LATENCY = 140;
 function delay<T>(value: T): Promise<T> {
@@ -35,6 +37,16 @@ let profile: Profile = structuredClone(seedProfile);
 let mcpLog: McpLogEntry[] = structuredClone(seedMcpLog);
 const mcpSettings = structuredClone(seedMcpSettings);
 const quizSessions = new Map<string, QuizSession & { answers: Record<string, string> }>();
+
+// Accounts/sessions are an in-memory add-on for the demo login flow — paths/drafts/etc. above
+// stay a single shared dataset regardless of which account is active, same as the rest of this mock.
+interface Account {
+  email: string;
+  password: string;
+  profile: Profile;
+}
+const accounts: Account[] = [{ email: seedProfile.email, password: "closure123", profile }];
+const sessionsByToken = new Map<string, string>(); // token -> email
 
 function findPath(id: string): Path {
   const path = paths.find((p) => p.id === id);
@@ -92,6 +104,48 @@ function buildQuestions(milestoneId: string): QuizQuestion[] {
 }
 
 export const mockApi: ApiClient = {
+  async register({ name, email, password }: RegisterInput) {
+    if (accounts.some((a) => a.email.toLowerCase() === email.toLowerCase())) {
+      throw new Error("An account with that email already exists.");
+    }
+    const acct: Account = { email, password, profile: { name, email, appearance: "system" } };
+    accounts.push(acct);
+    profile = acct.profile;
+    const token = genToken();
+    sessionsByToken.set(token, acct.email);
+    setToken(token);
+    return delay<Session>({ token, profile: acct.profile });
+  },
+  async login({ email, password }: AuthCredentials) {
+    const acct = accounts.find((a) => a.email.toLowerCase() === email.toLowerCase());
+    if (!acct || acct.password !== password) {
+      throw new Error("Incorrect email or password.");
+    }
+    profile = acct.profile;
+    const token = genToken();
+    sessionsByToken.set(token, acct.email);
+    setToken(token);
+    return delay<Session>({ token, profile: acct.profile });
+  },
+  async logout() {
+    const token = getToken();
+    if (token) sessionsByToken.delete(token);
+    clearToken();
+    return delay(undefined);
+  },
+  async getSession() {
+    const token = getToken();
+    if (!token) return delay(null);
+    const email = sessionsByToken.get(token);
+    const acct = email ? accounts.find((a) => a.email === email) : undefined;
+    if (!acct) {
+      clearToken();
+      return delay(null);
+    }
+    profile = acct.profile;
+    return delay<Session | null>({ token, profile: acct.profile });
+  },
+
   async getProfile() {
     return delay(profile);
   },

@@ -55,6 +55,7 @@ export interface Draft {
 
 export interface Profile {
   name: string;
+  email: string;
   appearance: Appearance;
 }
 

@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import { useAsync } from "../hooks/useAsync";
 import { useTheme } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
+import { Button } from "../components/Button";
 import type { Appearance } from "../types";
 import { relativeTime } from "../lib/format";
 
@@ -17,6 +20,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function Settings() {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
   const { data: profile, reload: reloadProfile } = useAsync(() => api.getProfile(), []);
   const { data: mcp, reload: reloadMcp } = useAsync(() => api.getMcpSettings(), []);
   const { data: log } = useAsync(() => api.getMcpLog(), []);
@@ -30,6 +35,11 @@ export function Settings() {
   async function saveName(value: string) {
     await api.updateProfile({ name: value });
     reloadProfile();
+  }
+
+  async function handleLogout() {
+    await logout();
+    navigate("/login", { replace: true });
   }
 
   async function copy(text: string, key: string) {
@@ -71,6 +81,30 @@ export function Settings() {
               outline: "none",
             }}
           />
+        </div>
+      </Section>
+
+      <Section title="ACCOUNT">
+        <div
+          style={{
+            background: "var(--surface)",
+            border: "1px solid var(--border)",
+            borderRadius: 12,
+            padding: "18px 22px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            flexWrap: "wrap",
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 14.5, color: "var(--text)" }}>{profile.email}</div>
+            <div style={{ fontSize: 12.5, color: "var(--muted-quiet)", marginTop: 3 }}>Signed in</div>
+          </div>
+          <Button variant="ghost" onClick={handleLogout}>
+            Sign out
+          </Button>
         </div>
       </Section>
 

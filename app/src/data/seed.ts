@@ -264,6 +264,7 @@ export const seedDrafts: Draft[] = [
 
 export const seedProfile: Profile = {
   name: "Alex Reyes",
+  email: "alex@closure.app",
   appearance: "system",
 };
 

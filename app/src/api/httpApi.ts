@@ -1,13 +1,16 @@
-import type { ApiClient, CreatePathInput } from "./types";
+import type { ApiClient, AuthCredentials, CreatePathInput, RegisterInput, Session } from "./types";
 import type { PathStatus } from "../types";
+import { clearToken, getToken, setToken } from "./authToken";
 
 const BASE = import.meta.env.VITE_API_BASE_URL ?? "/api";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = getToken();
   const res = await fetch(`${BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(init?.headers ?? {}),
     },
   });
@@ -27,6 +30,30 @@ const patch = <T>(path: string, body?: unknown) =>
 const del = <T>(path: string) => request<T>(path, { method: "DELETE" });
 
 export const httpApi: ApiClient = {
+  async register(input: RegisterInput) {
+    const session = await post<Session>("/auth/register", input);
+    setToken(session.token);
+    return session;
+  },
+  async login(input: AuthCredentials) {
+    const session = await post<Session>("/auth/login", input);
+    setToken(session.token);
+    return session;
+  },
+  async logout() {
+    await post("/auth/logout").catch(() => {});
+    clearToken();
+  },
+  async getSession() {
+    if (!getToken()) return null;
+    try {
+      return await get<Session>("/auth/session");
+    } catch {
+      clearToken();
+      return null;
+    }
+  },
+
   getProfile: () => get("/profile"),
   updateProfile: (p) => patch("/profile", p),
 
